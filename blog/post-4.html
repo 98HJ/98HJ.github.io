@@ -1,32 +1,44 @@
-<!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<!doctype html>
+<html lang="zh" data-lang="zh">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js');</script>
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>用 Blender 批量导出服装数字资产 | 花健 · Jian Hua</title>
-  <meta name="description" content="用 Python 脚本把多件服装批量、标准化地导出为 glTF 资产,打通下游引擎与网页展示。" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20260715e" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 Blender 批量导出服装数字资产 · Jian Hua</title>
+<meta name="description" content="用脚本把一件衣服拆成标准 glTF 资产,打通下游引擎。">
+<link rel="canonical" href="https://98hj.github.io/blog/post-4.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 Blender 批量导出服装数字资产 · Jian Hua">
+<meta property="og:description" content="用脚本把一件衣服拆成标准 glTF 资产,打通下游引擎。">
+<meta property="og:url" content="https://98hj.github.io/blog/post-4.html">
+<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/jian-hua.jpg">
+<script>
+try {
+  const root = document.documentElement;
+  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  
+} catch {}
+</script>
+<link rel="stylesheet" href="../css/style.css?v=1222">
+<script defer src="../js/main.js?v=1222"></script>
+
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-    </nav>
-  </header>
+<body id="top">
+<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><b>JH</b> Jian Hua</a>
 
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.04 · 服装数字化 · Digital Fashion</p>
-      <h1 class="post-title">用 Blender 批量导出服装数字资产</h1>
+<div class="tools">
+<a href="index.html">← 全部笔记</a>
 
-      <div class="prose">
-      <p>做数字服装常要在 Blender 里管理几十件 garment,手工导出又慢又易错。本文用一段 <strong>Python 脚本</strong>把"导出"变成一键操作:遍历集合、统一规范、批量写出标准 glTF,直接喂给网页或游戏引擎。</p>
+<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
+
+</div></div></header>
+<main class="wrap" id="main">
+<article class="prose">
+<time>2026.04</time> · <span class="zh">服装数字化</span><span class="en" lang="en">Digital fashion</span><h1>用 Blender 批量导出服装数字资产</h1>
+<p>做数字服装常要在 Blender 里管理几十件 garment,手工导出又慢又易错。本文用一段 <strong>Python 脚本</strong>把"导出"变成一键操作:遍历集合、统一规范、批量写出标准 glTF,直接喂给网页或游戏引擎。</p>
 
       <h2>1. 为什么需要批量</h2>
       <p>当资产数量上十,手工点"导出"会出三种问题:命名不一致、原点/单位忘了统一、漏导或重复导。脚本把这些变成<strong>确定性过程</strong>——同样输入永远同样输出,可重复、可审查。</p>
@@ -82,12 +94,10 @@ for col in bpy.data.collections:
 
       <h2>小结</h2>
       <p>批量导出不是"偷懒",而是把<strong>资产管线标准化</strong>。规范定一次,脚本写一次,之后每次加新衣服都是"丢进集合、跑脚本"。当衣服多到几十上百件,这套流程会省下大量返工。</p>
-      </div>
-    </article>
-  </main>
-  <section class="comments container" id="comments">
-    <h2 class="comments-title"><span class="lang-zh">留言</span><span class="lang-en">Comments</span></h2>
-    <script src="https://giscus.app/client.js"
+      
+<p><a href="post-5.html">继续阅读 · 读论文的卡片笔记法 →</a></p>
+<section id="comments"><h2>留言</h2><button id="discuss">加载 GitHub 评论</button>
+<template><script src="https://giscus.app/client.js"
       data-repo="98HJ/98HJ.github.io"
       data-repo-id="R_kgDOTViTQA"
       data-category="Announcements"
@@ -102,21 +112,7 @@ for col in bpy.data.collections:
       data-loading="lazy"
       crossorigin="anonymous"
       async>
-    </script>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
-    </div>
-  </footer>
-  <script src="../js/main.js?v=20260715h"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
-</body>
-</html>
+    </script></template></section>
+</article></main>
+<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
+</body></html>

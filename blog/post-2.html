@@ -1,32 +1,44 @@
-<!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<!doctype html>
+<html lang="zh" data-lang="zh">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js');</script>
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>可穿戴系统入门:从柔性传感器到数据可视化 | 花健 · Jian Hua</title>
-  <meta name="description" content="梳理一条可穿戴系统的最小可行链路:采集—传输—可视化,以及选型与常见坑。" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20260715e" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可穿戴系统入门：从柔性传感器到数据可视化 · Jian Hua</title>
+<meta name="description" content="梳理一条最小可行链路:采集—传输—可视化,以及常见的坑。">
+<link rel="canonical" href="https://98hj.github.io/blog/post-2.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="可穿戴系统入门：从柔性传感器到数据可视化 · Jian Hua">
+<meta property="og:description" content="梳理一条最小可行链路:采集—传输—可视化,以及常见的坑。">
+<meta property="og:url" content="https://98hj.github.io/blog/post-2.html">
+<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/jian-hua.jpg">
+<script>
+try {
+  const root = document.documentElement;
+  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  
+} catch {}
+</script>
+<link rel="stylesheet" href="../css/style.css?v=1222">
+<script defer src="../js/main.js?v=1222"></script>
+
 </head>
-<body>
-  <header class="site-header">
-    <nav class="nav container">
-      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-    </nav>
-  </header>
+<body id="top">
+<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><b>JH</b> Jian Hua</a>
 
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.06 · 可穿戴系统 · Wearable Systems</p>
-      <h1 class="post-title">可穿戴系统入门:从柔性传感器到数据可视化</h1>
+<div class="tools">
+<a href="index.html">← 全部笔记</a>
 
-      <div class="prose">
-      <p>可穿戴系统的本质,是把<strong>人体信号</strong>变成<strong>可读的数据</strong>。听起来高深,但拆开看,它几乎总是一条相同的链路:<strong>感知 → 调理/采集 → 传输 → 可视化</strong>。本文用这条链路串起选型思路与常见坑,给第一次搭系统的你一个地图。</p>
+<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
+
+</div></div></header>
+<main class="wrap" id="main">
+<article class="prose">
+<time>2026.06</time> · <span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span><h1>可穿戴系统入门：从柔性传感器到数据可视化</h1>
+<p>可穿戴系统的本质,是把<strong>人体信号</strong>变成<strong>可读的数据</strong>。听起来高深,但拆开看,它几乎总是一条相同的链路:<strong>感知 → 调理/采集 → 传输 → 可视化</strong>。本文用这条链路串起选型思路与常见坑,给第一次搭系统的你一个地图。</p>
 
       <h2>1. 一条最小可行链路</h2>
       <p>不论做的是心率衣、姿态裤还是手势手套,都可以画成同一张图:</p>
@@ -77,12 +89,10 @@ setInterval(() =&gt; {
 
       <h2>小结</h2>
       <p>把系统想成一条链路,每环都可独立替换与标定,问题就好定位了。其中<strong>传感器标定与噪声处理</strong>往往最耗时,下一篇就以柔性压力传感器为例,拆一遍完整流程——见 <a href="post-3.html">《柔性压力传感器的标定与噪声处理》</a>。</p>
-      </div>
-    </article>
-  </main>
-  <section class="comments container" id="comments">
-    <h2 class="comments-title"><span class="lang-zh">留言</span><span class="lang-en">Comments</span></h2>
-    <script src="https://giscus.app/client.js"
+      
+<p><a href="post-3.html">继续阅读 · 柔性压力传感器的标定与噪声处理 →</a></p>
+<section id="comments"><h2>留言</h2><button id="discuss">加载 GitHub 评论</button>
+<template><script src="https://giscus.app/client.js"
       data-repo="98HJ/98HJ.github.io"
       data-repo-id="R_kgDOTViTQA"
       data-category="Announcements"
@@ -97,21 +107,7 @@ setInterval(() =&gt; {
       data-loading="lazy"
       crossorigin="anonymous"
       async>
-    </script>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
-    </div>
-  </footer>
-  <script src="../js/main.js?v=20260715h"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
-</body>
-</html>
+    </script></template></section>
+</article></main>
+<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
+</body></html>
