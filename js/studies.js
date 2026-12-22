@@ -1,6 +1,17 @@
 /* Animated research illustrations. All signals and trajectories are illustrative. */
 (function () {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Front panel with sleeves, neckline and stitching. Coordinates use the 900 × 504 canvas.
+  const garment = new Path2D(
+    'M185 58 Q240 75 295 58 L370 88 Q384 93 391 112 L446 292 L380 316 ' +
+    'L340 202 Q327 307 352 438 Q240 459 128 438 Q153 307 140 202 ' +
+    'L100 316 L34 292 L89 112 Q96 93 110 88 Z'
+  );
+  const seams = new Path2D(
+    'M185 58 C185 137 295 137 295 58 M172 63 C176 154 304 154 308 63 ' +
+    'M110 88 Q113 154 140 202 M370 88 Q367 154 340 202 ' +
+    'M39 280 L105 303 M441 280 L375 303 M131 425 Q240 445 349 425'
+  );
   document.querySelectorAll('canvas.study').forEach(canvas => {
     const ctx = canvas.getContext('2d');
     let visible = false, frame = 0, last = -100;
@@ -30,22 +41,40 @@
         ctx.globalAlpha = 1;
         dot(x, y, 14);
       } else if (canvas.dataset.study === 'signal') {
+        ctx.save();
+        ctx.globalAlpha = .08;
+        ctx.fill(garment);
+        ctx.globalAlpha = .8;
+        ctx.stroke(garment);
+        ctx.globalAlpha = .45;
+        ctx.setLineDash([6, 6]);
+        ctx.stroke(seams);
+        ctx.restore();
+
+        // Link the shoulder, sleeve and torso to three synchronized traces.
+        const points = [[330, 116], [394, 252], [282, 388]];
         const sample = Math.round(90 + 55 * Math.sin(t));
-        ctx.globalAlpha = .4;
-        ctx.fillRect(sample*5, 30, 3, 444);
         for (let k = 0; k < 3; k++) {
-          ctx.globalAlpha = .95 - k*.17;
+          const [x, y] = points[k];
+          const phase = (t + k/3) % 1;
+          ctx.globalAlpha = .5 * (1 - phase);
+          dot(x, y, 12 + phase*26);
+          ctx.globalAlpha = 1;
+          dot(x, y, 9);
+          ctx.globalAlpha = .48;
+          ctx.fillRect(x, y-1, 464-x, 2);
+          ctx.globalAlpha = 1 - k*.16;
           ctx.beginPath();
-          let marker;
+          let markerY;
           for (let i = 0; i <= 180; i++) {
             const u = i / 180;
             const pulse = Math.sin(Math.PI*u) ** 2;
-            const y = 116 + 136*k + pulse * (48*Math.sin(u*(18+k*9)-t*2) + 12*Math.cos(u*63+k));
-            ctx.lineTo(i*5, y);
-            if (i === sample) marker = y;
+            const traceY = y + pulse * (48*Math.sin(u*(18+k*9)-t*2) + 12*Math.cos(u*63+k));
+            ctx.lineTo(464 + i*2.2, traceY);
+            if (i === sample) markerY = traceY;
           }
           ctx.stroke();
-          dot(sample*5, marker, 10);
+          dot(464 + sample*2.2, markerY, 8);
         }
       } else {
         for (let j = 0; j < 7; j++) {

@@ -73,7 +73,7 @@
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     navLinks.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
+      if (e.target.closest("a")) {
         navLinks.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
       }
