@@ -1,104 +1,383 @@
-<!doctype html>
-<html lang="zh" data-lang="zh">
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>花健 Jian Hua · 智能服装与可穿戴系统</title>
-<meta name="description" content="花健，苏州大学服装设计与工程博士研究生。研究智能服装、人体运动感知、个体化自适应交互与服装智能设计。Jian Hua researches smart garments, motion sensing, adaptive interaction and digital fashion.">
-<link rel="canonical" href="https://98hj.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="花健 Jian Hua · 智能服装与可穿戴系统">
-<meta property="og:description" content="花健，苏州大学服装设计与工程博士研究生。研究智能服装、人体运动感知、个体化自适应交互与服装智能设计。Jian Hua researches smart garments, motion sensing, adaptive interaction and digital fashion.">
-<meta property="og:url" content="https://98hj.github.io/">
-<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/jian-hua.jpg">
-<script>
-try {
-  const root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  root.lang = root.dataset.lang = localStorage.getItem('site-lang') === 'en' ? 'en' : 'zh';
-} catch {}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1222b">
-<script defer src="js/main.js?v=1222"></script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "花健 (Jian Hua)",
-  "alternateName": "Jian Hua",
-  "jobTitle": "Ph.D. student",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Soochow University",
-    "department": "College of Textile and Clothing Engineering"
-  },
-  "url": "https://98hj.github.io/",
-  "image": "https://98hj.github.io/assets/jian-hua.jpg",
-  "email": "mailto:jhua@stu.suda.edu.cn",
-  "sameAs": [
-    "https://orcid.org/0009-0001-9173-520X",
-    "https://github.com/98HJ"
-  ]
-}</script>
-</head>
-<body id="top">
-<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
-<header><div class="wrap bar">
-<a class="brand" href="#top"><b>JH</b> <span>花健 <em>Jian Hua</em></span></a>
-<nav id="menu"><a href="#about"><span class="zh">关于</span><span class="en" lang="en">About</span></a><a href="#research"><span class="zh">研究</span><span class="en" lang="en">Research</span></a><a href="#publications"><span class="zh">论文</span><span class="en" lang="en">Publications</span></a><a href="#notes"><span class="zh">笔记</span><span class="en" lang="en">Notes</span></a><a href="#contact"><span class="zh">联系</span><span class="en" lang="en">Contact</span></a></nav>
-<div class="tools">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <title>花健 · 个人主页 | Jian Hua · Personal Homepage</title>
+  <meta name="description" content="苏州大学服装设计与工程博士研究生。研究方向:服装数字化与可穿戴系统。Soochow University Ph.D. student in Fashion Design and Engineering, focusing on Fashion Digitization and Wearable Systems." />
+  <meta name="theme-color" content="#a85a3c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
 
-<button id="language" aria-label="English / 中文"><span class="zh">EN</span><span class="en" lang="en">中</span></button>
-<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
-<button id="toggle" aria-label="菜单 / Menu" aria-expanded="false" aria-controls="menu">☰</button>
-</div></div></header>
-<main class="wrap" id="main">
-<section id="about" class="hero">
-<div class="intro">
-<div class="label"><i></i><span class="zh">苏州大学 · 博士研究生</span><span class="en" lang="en">Soochow University · PhD student</span></div>
-<h1><span class="zh">花健 <em>Jian Hua</em></span><span class="en" lang="en">Jian Hua <em>花健</em></span></h1>
-<h2><span class="zh">智能服装 · 人体感知 · 人机交互</span><span class="en" lang="en">Smart garments, human sensing &amp; interaction</span></h2>
-<p class="advisor"><span class="zh">纺织与服装工程学院  /  服装设计与工程<br>导师 薛哲彬教授</span><span class="en" lang="en">College of Textile and Clothing Engineering<br>Fashion Design and Engineering · Advisor Prof. Zhebin Xue</span></p>
-<p class="bio"><span class="zh">我以服装为人体与计算系统之间的交互媒介，研究如何利用纺织传感与智能算法理解人体运动，以及如何根据个体差异和使用情境提供自适应反馈。</span><span class="en" lang="en">I study clothing as an interface between people and computing, combining textile sensing and intelligent algorithms to understand human motion and enable adaptive feedback across individuals and contexts.</span></p>
-<div class="hero-tags"><span><span class="zh">可穿戴感知</span><span class="en" lang="en">Wearable sensing</span></span><span><span class="zh">自适应交互</span><span class="en" lang="en">Adaptive interaction</span></span><span><span class="zh">服装智能设计</span><span class="en" lang="en">Intelligent garment design</span></span></div>
-<div class="actions"><a class="primary" href="#research"><span class="zh">探索研究</span><span class="en" lang="en">Explore research</span> ↓</a><a class="secondary" href="#publications"><span class="zh">学术成果</span><span class="en" lang="en">Publications</span> ↗</a></div>
-</div>
-<figure class="portrait">
-<div class="portrait-frame"><span class="portrait-orbit"></span><img width="256" height="256" fetchpriority="high" src="assets/jian-hua.jpg" alt="花健 Jian Hua"></div>
-<figcaption><span>JIAN HUA</span><span>SUZHOU, CHINA</span></figcaption>
-</figure>
-</section>
-<section id="research">
-<div class="section-head"><h2><span class="zh">研究方向</span><span class="en" lang="en">Research interests</span></h2><p><span class="zh">当前研究聚焦于服装介导的人体运动感知与个体化交互，并延伸至穿着体验与智能设计。</span><span class="en" lang="en">My current focus is garment-mediated motion sensing and personalized interaction, with related interests in wearing experience and intelligent design.</span></p></div>
-<div class="research-grid">
-<article class="research-card feature"><div class="card-art sensing"><div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div></div><div class="card-content"><div class="kicker"><span class="zh">博士研究方向</span><span class="en" lang="en">Doctoral research</span></div><h3><span class="zh">智能服装与人体运动感知</span><span class="en" lang="en">Smart garments &amp; motion sensing</span></h3><p><span class="zh">关注人体运动与服装动态响应之间的关系，探索精简传感器布局、多模态信息融合及穿着变化下的可靠动作识别。</span><span class="en" lang="en">Exploring the relationship between human motion and garment response, with sparse sensing, multimodal fusion and robust recognition under varying wearing conditions.</span></p><div class="hero-tags"><span><span class="zh">电子纺织品</span><span class="en" lang="en">E-textiles</span></span><span><span class="zh">运动识别</span><span class="en" lang="en">Motion recognition</span></span><span><span class="zh">信号解耦</span><span class="en" lang="en">Signal disentanglement</span></span></div><a href="#paper-sensor"><span class="zh">相关发表成果</span><span class="en" lang="en">Related publication</span> ↗</a></div></article>
-<article class="research-card"><div class="card-art interaction"><i></i><i></i><i></i></div><div class="card-content"><div class="kicker"><span class="zh">博士研究方向</span><span class="en" lang="en">Doctoral research</span></div><h3><span class="zh">个体化自适应人机交互</span><span class="en" lang="en">Personalized adaptive interaction</span></h3><p><span class="zh">面向智能服装的人体状态理解，探索个体差异建模、情境决策与视觉／触觉反馈，将感知、决策和交互连接为闭环系统。</span><span class="en" lang="en">Studying individual variation, context-aware decisions and visual or haptic feedback to connect sensing, decision-making and interaction in a closed-loop garment system.</span></p><div class="hero-tags"><span><span class="zh">个性化校准</span><span class="en" lang="en">Personal calibration</span></span><span>HCI</span><span><span class="zh">边缘智能</span><span class="en" lang="en">Edge AI</span></span></div></div></article>
-<article class="research-card"><div class="card-art textile"></div><div class="card-content"><div class="kicker"><span class="zh">智能设计与计算</span><span class="en" lang="en">Computational design</span></div><h3><span class="zh">服装数字化与人工智能</span><span class="en" lang="en">Digital fashion &amp; AI</span></h3><p><span class="zh">关注生成式设计、纺织图案生成、三维服装建模与虚拟试穿，探索计算方法在纺织服装设计和数字化开发中的应用。</span><span class="en" lang="en">Exploring generative design, textile pattern synthesis, 3D garment modeling and virtual try-on for computational textile and apparel development.</span></p><div class="hero-tags"><span><span class="zh">生成式设计</span><span class="en" lang="en">Generative design</span></span><span><span class="zh">虚拟试穿</span><span class="en" lang="en">Virtual try-on</span></span></div><a href="#paper-design"><span class="zh">相关发表成果</span><span class="en" lang="en">Related publication</span> ↗</a></div></article>
-<article class="research-card"><div class="card-art comfort"><i></i><i></i><i></i><i></i></div><div class="card-content"><div class="kicker"><span class="zh">人体工效与穿着体验</span><span class="en" lang="en">Human factors &amp; experience</span></div><h3><span class="zh">纺织品感知与用户体验</span><span class="en" lang="en">Textile perception &amp; user experience</span></h3><p><span class="zh">研究不同年龄群体的纺织品触感评价、个体感知差异及面料偏好，探索以人体感知和使用需求为依据的服装设计方法。</span><span class="en" lang="en">Investigating textile tactile evaluation, individual perceptual differences and fabric preferences across age groups to inform human-centered garment design.</span></p><div class="hero-tags"><span><span class="zh">多感官评价</span><span class="en" lang="en">Sensory evaluation</span></span><span><span class="zh">人体工效</span><span class="en" lang="en">Ergonomics</span></span></div></div></article>
-</div></section>
-<section id="projects">
-<div class="section-head"><h2><span class="zh">研究经历</span><span class="en" lang="en">Research experience</span></h2><p><span class="zh">本科电子信息工程 · 硕士材料与化工（服装设计与工程） · 博士服装设计与工程</span><span class="en" lang="en">B.Eng. Electronic Information Engineering · M.Eng. Materials and Chemical Engineering (Fashion Design and Engineering) · Doctoral studies in Fashion Design and Engineering</span></p></div>
-<div class="experience-grid"><article><time>2026 — <span class="zh">至今</span><span class="en" lang="en">Present</span></time><h3><span class="zh">博士阶段 · 苏州大学</span><span class="en" lang="en">Doctoral studies · Soochow University</span></h3><p><span class="zh">服装设计与工程，聚焦智能服装的人体运动感知与个体化自适应交互。</span><span class="en" lang="en">Fashion Design and Engineering, focusing on garment-mediated motion sensing and adaptive interaction.</span></p></article><article><time><span class="zh">硕士阶段</span><span class="en" lang="en">Master’s studies</span></time><h3><span class="zh">穿戴式上肢康复设备与多模态控制</span><span class="en" lang="en">Wearable upper-limb rehabilitation &amp; multimodal control</span></h3><p><span class="zh">结合可穿戴设备、肌电及运动信号采集与自适应导纳控制，探索上肢辅助训练中的人机协同。</span><span class="en" lang="en">Integrated wearable devices, EMG and motion signals, and adaptive admittance control to investigate human–machine coordination in upper-limb assistance.</span></p></article></div></section>
-<section id="publications">
-<div class="pair section-head"><h2><span class="zh">代表性论文</span><span class="en" lang="en">Selected publications</span></h2><a class="orcid" href="https://orcid.org/0009-0001-9173-520X"><b>iD</b> ORCID · 0009-0001-9173-520X ↗</a></div>
-<div class="publications"><article class="publication" id="paper-sensor"><div class="pub-year"><time>2025</time><span><span class="zh">期刊论文</span><span class="en" lang="en">Journal article</span></span></div><div><span class="kicker">ACS Applied Electronic Materials</span><h3><a href="https://doi.org/10.1021/acsaelm.5c01931">Printing of a Seamlessly Integrated PDMS-Fabric Sensor for Human Motion Monitoring</a></h3><p class="authors">Ying Luo, <strong>Jian Hua</strong>, Zhiruo Zhang, Yanmei Li, Hao Wang, Xuan Tang, Yu Chen</p><p class="citation">2025, 7(22), 10431–10437</p><p><span class="zh">面向人体运动监测的织物集成柔性应变传感器研究。</span><span class="en" lang="en">Textile-integrated flexible strain sensing for human motion monitoring.</span></p><div class="pub-links"><a href="https://doi.org/10.1021/acsaelm.5c01931">DOI ↗</a><a href="https://pubs.acs.org/doi/10.1021/acsaelm.5c01931"><span class="zh">期刊页面</span><span class="en" lang="en">Publisher</span> ↗</a></div></div></article>
-<article class="publication" id="paper-design"><div class="pub-year"><time>2025</time><span><span class="zh">期刊论文</span><span class="en" lang="en">Journal article</span></span></div><div><span class="kicker">Industria Textilă</span><h3><a href="https://doi.org/10.35530/IT.076.03.2024126">A fast multi-scale textile pattern generation method combining layered loss and convolutional attention</a></h3><p class="authors">Guodong Xu, Yu Chen, <strong>Jian Hua</strong></p><p class="citation">2025, 76(3), 397–406</p><p><span class="zh">结合分层损失与卷积注意力的多尺度纺织图案生成方法。</span><span class="en" lang="en">Multi-scale textile pattern generation with layered loss and convolutional attention.</span></p><div class="pub-links"><a href="https://doi.org/10.35530/IT.076.03.2024126">DOI ↗</a><a href="https://revistaindustriatextila.ro/images/2025/3/11%20GUODONG%20XU%20INDUSTRIA%20TEXTILA%20no.3_2025.pdf">PDF ↗</a></div></div></article></div>
-</section>
-<section id="notes"><div class="pair"><h2><span class="zh">研究笔记</span><span class="en" lang="en">Research notes</span></h2><a href="blog/index.html"><span class="zh">全部笔记</span><span class="en" lang="en">All notes</span> →</a></div>
-<a class="row" data-cat="0" href="blog/post-1.html"><time>2026.07</time><small><span class="zh">服装数字化</span><span class="en" lang="en">Digital fashion</span></small><strong><span class="zh">用 Three.js 做一个可旋转的 3D 虚拟服装展示</span><span class="en" lang="en">A 3D garment viewer with Three.js (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="1" href="blog/post-2.html"><time>2026.06</time><small><span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span></small><strong><span class="zh">可穿戴系统入门：从柔性传感器到数据可视化</span><span class="en" lang="en">From flexible sensors to live data (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="1" href="blog/post-3.html"><time>2026.05</time><small><span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span></small><strong><span class="zh">柔性压力传感器的标定与噪声处理</span><span class="en" lang="en">Calibrating flexible pressure sensors (中文)</span></strong><span>↗</span></a></section>
-<section id="news"><h2><span class="zh">近期动态</span><span class="en" lang="en">News</span></h2>
-<p><time>2026.07</time><span class="zh">个人学术主页上线。</span><span class="en" lang="en">Launched this academic website.</span></p><p><time>2026</time><span class="zh">开启苏州大学博士阶段学习。</span><span class="en" lang="en">Began doctoral studies at Soochow University.</span></p><p><time>2026.04</time><span class="zh">完成硕士论文答辩。</span><span class="en" lang="en">Defended my master’s thesis.</span></p>
-</section>
-<section id="contact"><h2><span class="zh">联系我</span><span class="en" lang="en">Contact</span></h2>
-<p><span class="zh">苏州大学纺织与服装工程学院</span><span class="en" lang="en">College of Textile and Clothing Engineering, Soochow University</span></p>
-<div class="actions"><a href="mailto:jhua@stu.suda.edu.cn">jhua@stu.suda.edu.cn ↗</a><button id="copy" data-email="jhua@stu.suda.edu.cn" aria-live="polite"><span class="zh">复制邮箱</span><span class="en" lang="en">Copy email</span></button><a href="https://github.com/98HJ">GitHub ↗</a></div>
-<button id="like" aria-live="polite">♡ <span class="zh">点赞</span><span class="en" lang="en">Like</span></button>
-</section></main>
-<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
-</body></html>
+  <!-- 社交分享卡片(Open Graph / Twitter Card) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="花健 · 个人主页 | Jian Hua · Personal Homepage" />
+  <meta property="og:description" content="苏州大学服装设计与工程博士研究生 · 服装数字化与可穿戴系统。Soochow University Ph.D. student — Fashion Design and Engineering." />
+  <meta property="og:url" content="https://98hj.github.io/" />
+  <meta property="og:image" content="https://98hj.github.io/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="花健 Jian Hua · Fashion Design and Engineering" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="花健 · 个人主页 | Jian Hua · Personal Homepage" />
+  <meta name="twitter:description" content="苏州大学服装设计与工程博士研究生 · 服装数字化与可穿戴系统。" />
+  <meta name="twitter:image" content="https://98hj.github.io/assets/og-cover.png" />
+  <link rel="canonical" href="https://98hj.github.io/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 结构化数据(提升搜索结果展示) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "花健 (Jian Hua)",
+    "alternateName": "Jian Hua",
+    "jobTitle": "Ph.D. student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Soochow University",
+      "department": "College of Textile and Clothing Engineering"
+    },
+    "url": "https://98hj.github.io/",
+    "image": "https://98hj.github.io/assets/og-cover.png",
+    "email": "mailto:jhua1014@163.com",
+    "sameAs": [
+      "https://orcid.org/0009-0001-9173-520X"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=20260715e" />
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header" id="top">
+    <nav class="nav container">
+      <a class="nav-brand" href="#top">
+        <span class="nav-monogram" aria-hidden="true">HJ</span>
+        <span>花健 <span class="brand-en">Jian Hua</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单 / Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about"><span class="lang-zh">关于</span><span class="lang-en">About</span></a></li>
+        <li><a href="#research"><span class="lang-zh">研究</span><span class="lang-en">Research</span></a></li>
+        <li><a href="#publications"><span class="lang-zh">论文</span><span class="lang-en">Publications</span></a></li>
+        <li><a href="#notes"><span class="lang-zh">笔记</span><span class="lang-en">Notes</span></a></li>
+        <li><a href="#news"><span class="lang-zh">动态</span><span class="lang-en">News</span></a></li>
+        <li><a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a></li>
+      </ul>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="lang-toggle" id="langToggle" aria-label="切换语言 / Switch language">
+          <span class="lang-zh">EN</span><span class="lang-en">中</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-deco" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-text reveal">
+          <p class="hero-eyebrow"><span class="lang-zh">博士研究生</span><span class="lang-en">Ph.D. Student | Digital Fashion &amp; Wearable Systems</span></p>
+          <h1 class="hero-name">花健 <span class="hero-name-en">Jian Hua</span></h1>
+          <p class="hero-sub">
+            <span class="lang-zh">服装数字化与可穿戴系统</span>
+            <span class="lang-en">Fashion Design and Engineering</span>
+          </p>
+          <p class="hero-affil">
+            <span class="lang-zh">苏州大学 服装设计与工程 · 导师：薛哲彬教授</span>
+            <span class="lang-en">Soochow University · Advisor: Prof. Xue Zhebin</span>
+          </p>
+          <p class="hero-tagline">
+            <span class="lang-zh">我的研究连接服装与计算技术:通过 3D 建模、生成式设计与柔性传感,探索可穿戴体验的新形态。交叉的电子与材料背景,使我倾向于将服装理解为可计算、可感知的系统。</span>
+            <span class="lang-en">My research connects garment and computing: through 3D modeling, generative design, and flexible sensing, I investigate new forms of wearable experience. A combined electronics-and-materials background leads me to treat garments as computable, sensing systems.</span>
+          </p>
+          <div class="tag-row reveal">
+            <span class="chip"><span class="lang-zh">服装数字化</span><span class="lang-en">Digital Fashion</span></span>
+            <span class="chip"><span class="lang-zh">智能可穿戴</span><span class="lang-en">Wearable Systems</span></span>
+            <span class="chip"><span class="lang-zh">柔性电子</span><span class="lang-en">Flexible Electronics</span></span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#research"><span class="lang-zh">查看研究</span><span class="lang-en">View Research</span></a>
+            <a class="btn btn-ghost" href="#notes"><span class="lang-zh">读读笔记</span><span class="lang-en">Read Notes</span></a>
+          </div>
+
+        </div>
+        <div class="hero-photo reveal">
+          <div class="photo-3d">
+            <div class="photo-float">
+          <img class="photo-img" id="siteAvatar" alt="花健" src="data:image/jpeg;base64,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">
+          <span class="photo-ring" aria-hidden="true"></span>
+          <span class="photo-ring photo-ring--spin" aria-hidden="true"></span>
+          <span class="photo-chip photo-chip--1" aria-hidden="true">Digital</span>
+          <span class="photo-chip photo-chip--2" aria-hidden="true">Wearable</span>
+          <span class="photo-chip photo-chip--3" aria-hidden="true">HCI</span>
+        </div>
+      </div>
+    </div>
+      </div>
+    </section>
+
+    <!-- ===== 关于 ===== -->
+    <section class="section container" id="about">
+      <h2 class="section-title reveal"><span class="lang-zh">关于我</span><span class="lang-en">About</span></h2>
+      <div class="prose reveal">
+        <p>
+          <span class="lang-zh">
+            我是<strong>花健</strong>,<strong>苏州大学服装设计与工程</strong>方向博士研究生,师从<strong>薛哲彬教授</strong>。
+            我的研究兴趣集中于<strong>服装数字化与可穿戴系统</strong>。基于本科电子信息工程、硕士材料与化工的交叉学科训练,我将服装视为可计算、可感知的系统展开研究。
+            具体而言:在服装数字化方向,关注 3D 服装建模、虚拟试穿与生成式设计;在可穿戴系统方向,探索柔性传感、智能织物及人体信号采集。
+          </span>
+          <span class="lang-en">
+            I am <strong>Jian Hua</strong>, a Ph.D. student in <strong>Fashion Design and Engineering at Soochow University</strong>, advised by <strong>Prof. Xue Zhebin</strong>.
+            My research focuses on <strong>Digital Fashion and Wearable Systems</strong>. Building on a cross-disciplinary training in Electronic Information Engineering (B.Eng.) and Materials and Chemical Engineering (M.Eng.), I approach garments as computable, sensing systems.
+            Specifically, in digital fashion I study 3D garment modeling, virtual try-on, and generative design; in wearable systems I explore flexible sensing, smart textiles, and human-signal acquisition.
+          </span>
+        </p>
+        <p>
+          <span class="lang-zh">
+            目前亦在<strong>人机交互、计算机图形学与电子织物</strong>领域持续深入,并系统整理本科与硕士阶段的作品与项目。欢迎就学术研讨或科研合作与我联系。
+          </span>
+          <span class="lang-en">
+            I also continue to deepen my work in <strong>HCI, computer graphics, and e-textiles</strong>, while systematically organizing my undergraduate and master's projects. Please feel free to reach out for academic discussion or research collaboration.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 研究 ===== -->
+    <section class="section container" id="research">
+      <div>
+        <h2 class="section-title reveal"><span class="lang-zh">研究方向</span><span class="lang-en">Research</span></h2>
+        <div class="cards">
+          <article class="card reveal" id="card-1">
+            <span class="card-num">01</span>
+            <h3><span class="lang-zh">服装数字化</span><span class="lang-en">Digital Fashion</span></h3>
+            <p>
+              <span class="lang-zh">3D 服装建模、虚拟试穿、生成式设计。</span>
+              <span class="lang-en">3D garment modeling, virtual try-on, generative design.</span>
+            </p>
+            <div class="card-tags">
+              <span class="chip">3D 建模</span><span class="chip">虚拟试穿</span><span class="chip">生成式设计</span>
+            </div>
+          </article>
+          <article class="card reveal" id="card-2">
+            <span class="card-num">02</span>
+            <h3><span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearable Systems</span></h3>
+            <p>
+              <span class="lang-zh">柔性传感、智能织物与人体生理/动作信号采集。</span>
+              <span class="lang-en">Flexible sensing, smart textiles, and human physiological / motion signal acquisition.</span>
+            </p>
+            <div class="card-tags">
+              <span class="chip">柔性传感</span><span class="chip">智能织物</span><span class="chip">信号采集</span>
+            </div>
+          </article>
+          <article class="card reveal" id="card-3">
+            <span class="card-num">03</span>
+            <h3><span class="lang-zh">柔性电子</span><span class="lang-en">Flexible Electronics</span></h3>
+            <p>
+              <span class="lang-zh">结合电子与材料背景,研发可穿戴的柔性电路与器件。</span>
+              <span class="lang-en">Bridging electronics and materials to build flexible circuits and devices for wearables.</span>
+            </p>
+            <div class="card-tags">
+              <span class="chip">柔性电路</span><span class="chip">电子织物</span><span class="chip">器件</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 论文 ===== -->
+    <section class="section container" id="publications">
+      <div>
+        <h2 class="section-title reveal"><span class="lang-zh">论文发表</span><span class="lang-en">Publications</span></h2>
+        <p class="muted reveal"><span class="lang-zh">按时间倒序排列。带 * 表示通讯作者。标题为占位,请替换为真实论文。</span><span class="lang-en">Ordered by date (newest first). * denotes corresponding author. Titles are placeholders — swap in your real papers.</span></p>
+        <ol class="pub-list">
+          <li class="pub reveal">
+            <div class="pub-meta">2026</div>
+            <div class="pub-body">
+              <span class="pub-tag"><span class="lang-zh">期刊</span><span class="lang-en">Journal</span></span>
+              <p class="pub-title"><span class="lang-zh">论文标题占位:面向虚拟试穿的服装皱褶实时仿真</span><span class="lang-en">Placeholder Title: Real-Time Garment Wrinkle Simulation for Virtual Try-On</span></p>
+              <p class="pub-authors"><span class="lang-zh">花健*. <em>期刊名称</em>, 2026.</span><span class="lang-en">Jian Hua*. <em>Journal Name</em>, 2026.</span></p>
+              <p class="pub-links">
+                <a href="#" aria-label="PDF">[PDF]</a>
+                <a href="#" aria-label="Code">[Code]</a>
+                <a href="#" aria-label="DOI">[DOI]</a>
+              </p>
+            </div>
+          </li>
+          <li class="pub reveal">
+            <div class="pub-meta">2026</div>
+            <div class="pub-body">
+              <span class="pub-tag"><span class="lang-zh">会议</span><span class="lang-en">Conference</span></span>
+              <p class="pub-title"><span class="lang-zh">论文标题占位:柔性织物传感器的动作识别</span><span class="lang-en">Placeholder Title: Motion Recognition with Flexible Textile Sensors</span></p>
+              <p class="pub-authors"><span class="lang-zh">花健*. <em>会议名称</em>, 2025.</span><span class="lang-en">Jian Hua*. <em>Conference Name</em>, 2026.</span></p>
+              <p class="pub-links">
+                <a href="#" aria-label="PDF">[PDF]</a>
+                <a href="#" aria-label="Code">[Code]</a>
+              </p>
+            </div>
+          </li>
+          <li class="pub reveal">
+            <div class="pub-meta">2026</div>
+            <div class="pub-body">
+              <span class="pub-tag pub-tag--preprint"><span class="lang-zh">预印本</span><span class="lang-en">Preprint</span></span>
+              <p class="pub-title"><span class="lang-zh">论文标题占位:生成式设计驱动的参数化服装</span><span class="lang-en">Placeholder Title: Parametric Garment Generation via Generative Design</span></p>
+              <p class="pub-authors"><span class="lang-zh">花健*. <em>arXiv</em>, 2024.</span><span class="lang-en">Jian Hua*. <em>arXiv</em>, 2026.</span></p>
+              <p class="pub-links">
+                <a href="#" aria-label="PDF">[PDF]</a>
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 笔记 / 博客 ===== -->
+    <section class="section container" id="notes">
+      <div>
+        <h2 class="section-title reveal"><span class="lang-zh">笔记</span><span class="lang-en">Notes</span></h2>
+        <p class="muted reveal"><span class="lang-zh">研究随笔、教程与读书记录。点击标题阅读全文。</span><span class="lang-en">Research notes, tutorials, and reading logs. Click a title to read.</span></p>
+        <div class="blog-grid">
+          <a class="blog-card reveal" href="blog/post-1.html">
+            <div class="blog-thumb blog-thumb-1" aria-hidden="true"></div>
+            <div class="blog-meta">2026.07 · <span class="lang-zh">服装数字化</span><span class="lang-en">Digital Fashion</span></div>
+            <h3 class="blog-title"><span class="lang-zh">用 Three.js 做一个可旋转的 3D 虚拟服装展示</span><span class="lang-en">A Rotatable 3D Garment Viewer with Three.js</span></h3>
+            <p class="blog-excerpt">
+              <span class="lang-zh">从 GLTF 模型加载到 orbit 控制器,几行代码就能在网页里转起一件衣服。</span>
+              <span class="lang-en">From loading a GLTF model to an orbit controller — spin a garment in the browser with a few lines.</span>
+            </p>
+            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
+          </a>
+          <a class="blog-card reveal" href="blog/post-2.html">
+            <div class="blog-thumb blog-thumb-2" aria-hidden="true"></div>
+            <div class="blog-meta">2026.06 · <span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearable Systems</span></div>
+            <h3 class="blog-title"><span class="lang-zh">可穿戴系统入门:从柔性传感器到数据可视化</span><span class="lang-en">Wearable Systems 101: From Flexible Sensors to Data Viz</span></h3>
+            <p class="blog-excerpt">
+              <span class="lang-zh">梳理一条最小可行链路:采集—传输—可视化,以及常见的坑。</span>
+              <span class="lang-en">A minimal viable chain: sense — transmit — visualize, plus common pitfalls.</span>
+            </p>
+            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
+          </a>
+          <a class="blog-card reveal" href="blog/post-3.html">
+            <div class="blog-thumb blog-thumb-4" aria-hidden="true"></div>
+            <div class="blog-meta">2026.05 · <span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearable Systems</span></div>
+            <h3 class="blog-title"><span class="lang-zh">柔性压力传感器的标定与噪声处理</span><span class="lang-en">Calibration & Noise of Flexible Pressure Sensors</span></h3>
+            <p class="blog-excerpt">
+              <span class="lang-zh">从桥式电路到漂移补偿,记录一次织物传感器标定的完整流程。</span>
+              <span class="lang-en">From bridge circuits to drift compensation — a full sensor calibration walkthrough.</span>
+            </p>
+            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
+          </a>
+        </div>
+        <div class="notes-more reveal">
+          <a class="btn btn-ghost" href="blog/index.html">
+            <span class="lang-zh">查看全部笔记</span><span class="lang-en">All Notes</span> →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 动态 ===== -->
+    <section class="section container" id="news">
+      <div>
+        <h2 class="section-title reveal"><span class="lang-zh">近期动态</span><span class="lang-en">News</span></h2>
+        <ul class="timeline">
+          <li class="reveal">
+            <span class="tl-date">2026.07</span>
+            <span class="tl-text"><span class="lang-zh">个人学术主页正式上线(GitHub Pages)。</span><span class="lang-en">Personal academic homepage went live (GitHub Pages).</span></span>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2026.06</span>
+            <span class="tl-text"><span class="lang-zh">苏州大学服装设计与工程博士研究生拟录取(导师:薛哲彬教授)。</span><span class="lang-en">Joined the Ph.D. program in Fashion Design and Engineering at Soochow University (Advisor: Prof. Xue Zhebin).</span></span>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2026.05</span>
+            <span class="tl-text"><span class="lang-zh">一篇论文被会议接收(智能可穿戴方向)。</span><span class="lang-en">One paper accepted (Intelligent Wearable track).</span></span>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2026.04</span>
+            <span class="tl-text"><span class="lang-zh">完成硕士阶段研究与毕业答辩。</span><span class="lang-en">Completed master's research and thesis defense.</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 联系 ===== -->
+    <section class="section container" id="contact">
+      <div>
+        <h2 class="section-title reveal"><span class="lang-zh">联系方式</span><span class="lang-en">Contact</span></h2>
+        <ul class="contact-list reveal">
+          <li><span class="contact-label"><span class="lang-zh">邮箱</span><span class="lang-en">Email</span></span><a href="mailto:jhua@stu.suda.edu.cn">jhua@stu.suda.edu.cn</a></li>
+          <li><span class="contact-label"><span class="lang-zh">ORCID</span><span class="lang-en">ORCID</span></span><a href="https://orcid.org/0009-0001-9173-520X" target="_blank" rel="noopener">0009-0001-9173-520X</a></li>
+          <li><span class="contact-label"><span class="lang-zh">地址</span><span class="lang-en">Address</span></span><span class="lang-zh">苏州大学纺织与服装工程学院</span><span class="lang-en">College of Textile and Clothing Engineering, Soochow University, Suzhou, China</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <p>© <span id="year"></span> <span class="lang-zh">花健</span><span class="lang-en">Jian Hua</span>. <span class="lang-zh">保留所有权利。</span><span class="lang-en">All rights reserved.</span></p>
+      </div>
+      <nav class="social" aria-label="社交链接 / Social links">
+        <a href="https://orcid.org/0009-0001-9173-520X" target="_blank" rel="noopener" aria-label="ORCID" class="social-orcid">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#fff" font-weight="700">iD</text></svg>
+          <span class="sr-only">ORCID</span>
+        </a>
+        <a href="mailto:jhua@stu.suda.edu.cn" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></svg>
+          <span class="sr-only">Email</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部 / Back to top" title="回到顶部">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- 点赞:纯点赞功能(无计数),逻辑见 js/main.js -->
+  <script>
+    // Fallback (unconditional): reveal all .reveal elements on load so the page is never blank,
+    // even if main.js fails to load or initialize.
+    window.addEventListener('load', function () {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    });
+  </script>
+
+  <!-- 点赞悬浮按钮(左下角固定 · 纯点赞) -->
+  <button type="button" class="like-btn like-fab" id="likeBtn" aria-pressed="true" aria-label="点赞 / Like">
+    <span class="like-heart" aria-hidden="true">
+      <svg class="like-heart-svg" viewBox="0 0 24 24" width="24" height="24" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- 主脚本置于点赞按钮之后:确保 DOM 解析完成后再执行,点赞点击监听才能正确绑定 -->
+  <script src="js/main.js?v=20260715h"></script>
+</body>
+</html>

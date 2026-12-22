@@ -1,49 +1,81 @@
-<!doctype html>
-<html lang="zh" data-lang="zh">
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>研究笔记 · Jian Hua</title>
-<meta name="description" content="服装数字化、可穿戴系统与研究方法笔记。">
-<link rel="canonical" href="https://98hj.github.io/blog/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="研究笔记 · Jian Hua">
-<meta property="og:description" content="服装数字化、可穿戴系统与研究方法笔记。">
-<meta property="og:url" content="https://98hj.github.io/blog/">
-<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="../assets/jian-hua.jpg">
-<script>
-try {
-  const root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  root.lang = root.dataset.lang = localStorage.getItem('site-lang') === 'en' ? 'en' : 'zh';
-} catch {}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=1222b">
-<script defer src="../js/main.js?v=1222"></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <title>全部笔记 | 花健 · Jian Hua</title>
+  <meta name="description" content="花健的研究随笔、教程与读书记录索引页。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=20260715e" />
 </head>
-<body id="top">
-<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
-<header><div class="wrap bar">
-<a class="brand" href="../index.html"><b>JH</b> Jian Hua</a>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
+      <a class="btn btn-ghost" href="../index.html">← <span>返回主页</span></a>
+    </nav>
+  </header>
 
-<div class="tools">
-<a href="../index.html">← <span class="zh">主页</span><span class="en" lang="en">Home</span></a>
-<button id="language" aria-label="English / 中文"><span class="zh">EN</span><span class="en" lang="en">中</span></button>
-<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
+  <main class="container" style="padding-top:96px;padding-bottom:64px;">
+    <section class="section container" style="padding:0;">
+      <h2 class="section-title">全部笔记 <span style="font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--muted);margin-left:10px;">All Notes</span></h2>
+      <p class="muted">研究随笔、教程与读书记录。点击标题阅读全文。</p>
+      <div class="blog-grid">
+        <a class="blog-card reveal" href="post-1.html">
+          <div class="blog-thumb blog-thumb-1" aria-hidden="true"></div>
+          <div class="blog-meta">2026.07 · 服装数字化</div>
+          <h3 class="blog-title">用 Three.js 做一个可旋转的 3D 虚拟服装展示</h3>
+          <p class="blog-excerpt">从 GLTF 模型加载到 orbit 控制器,几行代码就能在网页里转起一件衣服。</p>
+          <span class="blog-more">阅读更多 →</span>
+        </a>
+        <a class="blog-card reveal" href="post-2.html">
+          <div class="blog-thumb blog-thumb-2" aria-hidden="true"></div>
+          <div class="blog-meta">2026.06 · 可穿戴系统</div>
+          <h3 class="blog-title">可穿戴系统入门:从柔性传感器到数据可视化</h3>
+          <p class="blog-excerpt">梳理一条最小可行链路:采集—传输—可视化,以及常见的坑。</p>
+          <span class="blog-more">阅读更多 →</span>
+        </a>
+        <a class="blog-card reveal" href="post-3.html">
+          <div class="blog-thumb blog-thumb-4" aria-hidden="true"></div>
+          <div class="blog-meta">2026.05 · 可穿戴系统</div>
+          <h3 class="blog-title">柔性压力传感器的标定与噪声处理</h3>
+          <p class="blog-excerpt">从桥式电路到漂移补偿,记录一次织物传感器标定的完整流程。</p>
+          <span class="blog-more">阅读更多 →</span>
+        </a>
+        <a class="blog-card reveal" href="post-4.html">
+          <div class="blog-thumb blog-thumb-5" aria-hidden="true"></div>
+          <div class="blog-meta">2026.04 · 服装数字化</div>
+          <h3 class="blog-title">用 Blender 批量导出服装数字资产</h3>
+          <p class="blog-excerpt">用脚本把一件衣服拆成标准 glTF 资产,打通下游引擎。</p>
+          <span class="blog-more">阅读更多 →</span>
+        </a>
+        <a class="blog-card reveal" href="post-5.html">
+          <div class="blog-thumb blog-thumb-6" aria-hidden="true"></div>
+          <div class="blog-meta">2026.03 · 研究方法</div>
+          <h3 class="blog-title">读论文的卡片笔记法</h3>
+          <p class="blog-excerpt">用原子化笔记串起研究方向,避免读完就忘。</p>
+          <span class="blog-more">阅读更多 →</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-</div></div></header>
-<main class="wrap" id="main"><section><h1><span class="zh">研究笔记</span><span class="en" lang="en">Research notes</span></h1>
-<div id="filters"><button data-filter="all" aria-pressed="true"><span class="zh">全部</span><span class="en" lang="en">All</span></button><button data-filter="0" aria-pressed="false"><span class="zh">服装数字化</span><span class="en" lang="en">Digital fashion</span></button><button data-filter="1" aria-pressed="false"><span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span></button><button data-filter="2" aria-pressed="false"><span class="zh">研究方法</span><span class="en" lang="en">Methods</span></button></div>
-<a class="row" data-cat="0" href="post-1.html"><time>2026.07</time><small><span class="zh">服装数字化</span><span class="en" lang="en">Digital fashion</span></small><strong><span class="zh">用 Three.js 做一个可旋转的 3D 虚拟服装展示</span><span class="en" lang="en">A 3D garment viewer with Three.js (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="1" href="post-2.html"><time>2026.06</time><small><span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span></small><strong><span class="zh">可穿戴系统入门：从柔性传感器到数据可视化</span><span class="en" lang="en">From flexible sensors to live data (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="1" href="post-3.html"><time>2026.05</time><small><span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span></small><strong><span class="zh">柔性压力传感器的标定与噪声处理</span><span class="en" lang="en">Calibrating flexible pressure sensors (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="0" href="post-4.html"><time>2026.04</time><small><span class="zh">服装数字化</span><span class="en" lang="en">Digital fashion</span></small><strong><span class="zh">用 Blender 批量导出服装数字资产</span><span class="en" lang="en">Exporting garment assets in Blender (中文)</span></strong><span>↗</span></a>
-<a class="row" data-cat="2" href="post-5.html"><time>2026.03</time><small><span class="zh">研究方法</span><span class="en" lang="en">Methods</span></small><strong><span class="zh">读论文的卡片笔记法</span><span class="en" lang="en">A card system for reading papers (中文)</span></strong><span>↗</span></a></section></main>
-<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
-</body></html>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260715h"></script>
+  <script>
+    // Fallback (unconditional): reveal all .reveal elements on load so the page is never blank.
+    window.addEventListener('load', function () {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    });
+  </script>
+  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
+  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+</body>
+</html>

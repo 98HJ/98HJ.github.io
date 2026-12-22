@@ -1,47 +1,32 @@
-<!doctype html>
-<html lang="zh" data-lang="zh">
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>柔性压力传感器的标定与噪声处理 · Jian Hua</title>
-<meta name="description" content="从桥式电路到漂移补偿,记录一次织物传感器标定的完整流程。">
-<link rel="canonical" href="https://98hj.github.io/blog/post-3.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="柔性压力传感器的标定与噪声处理 · Jian Hua">
-<meta property="og:description" content="从桥式电路到漂移补偿,记录一次织物传感器标定的完整流程。">
-<meta property="og:url" content="https://98hj.github.io/blog/post-3.html">
-<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="../assets/jian-hua.jpg">
-<script>
-try {
-  const root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  
-} catch {}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=1222b">
-<script defer src="../js/main.js?v=1222"></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <title>柔性压力传感器的标定与噪声处理 | 花健 · Jian Hua</title>
+  <meta name="description" content="从桥式电路到漂移补偿,记录一次织物压力传感器标定的完整流程与噪声处理方法。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=20260715e" />
 </head>
-<body id="top">
-<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
-<header><div class="wrap bar">
-<a class="brand" href="../index.html"><b>JH</b> Jian Hua</a>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
+      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+    </nav>
+  </header>
 
-<div class="tools">
-<a href="index.html">← 全部笔记</a>
+  <main class="container" style="padding-top:96px;padding-bottom:64px;">
+    <article class="post prose" style="margin:0 auto;">
+      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <p class="post-meta">2026.05 · 可穿戴系统 · Wearable Systems</p>
+      <h1 class="post-title">柔性压力传感器的标定与噪声处理</h1>
 
-<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
-
-</div></div></header>
-<main class="wrap" id="main">
-<article class="prose">
-<time>2026.05</time> · <span class="zh">可穿戴系统</span><span class="en" lang="en">Wearables</span><h1>柔性压力传感器的标定与噪声处理</h1>
-<p>标定决定了一个传感器"说不说真话"。一块没标定的柔性压力片,读出来的数字既无单位也不可比。本文以<strong>压阻织物压力传感器</strong>为例,记录一次从桥式电路到漂移补偿的完整标定流程,并给出可直接用的噪声处理思路。</p>
+      <div class="prose">
+      <p>标定决定了一个传感器"说不说真话"。一块没标定的柔性压力片,读出来的数字既无单位也不可比。本文以<strong>压阻织物压力传感器</strong>为例,记录一次从桥式电路到漂移补偿的完整标定流程,并给出可直接用的噪声处理思路。</p>
 
       <h2>1. 为什么必须标定</h2>
       <p>压阻材料批次差异大、迟滞明显,同一压力下不同样品读数能差一倍。标定就是建立<strong>物理量(压力)↔ 读数(电压/ADC)</strong>的映射,让数据可解释、可跨器件比较。</p>
@@ -97,10 +82,12 @@ pressure = np.polyval(coef, raw_adc)   # 之后实时换算</code></div>
 
       <h2>小结</h2>
       <p>标定的目标不是"曲线完美",而是让后续算法拿到<strong>有单位、可比较、低漂移</strong>的信号。把桥路、标定表、滤波三件事做对,柔性传感的数据质量会立刻上一个台阶。</p>
-      
-<p><a href="post-4.html">继续阅读 · 用 Blender 批量导出服装数字资产 →</a></p>
-<section id="comments"><h2>留言</h2><button id="discuss">加载 GitHub 评论</button>
-<template><script src="https://giscus.app/client.js"
+      </div>
+    </article>
+  </main>
+  <section class="comments container" id="comments">
+    <h2 class="comments-title"><span class="lang-zh">留言</span><span class="lang-en">Comments</span></h2>
+    <script src="https://giscus.app/client.js"
       data-repo="98HJ/98HJ.github.io"
       data-repo-id="R_kgDOTViTQA"
       data-category="Announcements"
@@ -115,7 +102,21 @@ pressure = np.polyval(coef, raw_adc)   # 之后实时换算</code></div>
       data-loading="lazy"
       crossorigin="anonymous"
       async>
-    </script></template></section>
-</article></main>
-<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
-</body></html>
+    </script>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260715h"></script>
+  <script>
+    window.addEventListener('load', function () {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    });
+  </script>
+  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
+  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+</body>
+</html>

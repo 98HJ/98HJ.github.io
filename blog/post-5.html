@@ -1,47 +1,32 @@
-<!doctype html>
-<html lang="zh" data-lang="zh">
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>读论文的卡片笔记法 · Jian Hua</title>
-<meta name="description" content="用原子化笔记串起研究方向,避免读完就忘。">
-<link rel="canonical" href="https://98hj.github.io/blog/post-5.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="读论文的卡片笔记法 · Jian Hua">
-<meta property="og:description" content="用原子化笔记串起研究方向,避免读完就忘。">
-<meta property="og:url" content="https://98hj.github.io/blog/post-5.html">
-<meta property="og:image" content="https://98hj.github.io/assets/jian-hua.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="../assets/jian-hua.jpg">
-<script>
-try {
-  const root = document.documentElement;
-  root.dataset.theme = localStorage.getItem('site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  
-} catch {}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=1222b">
-<script defer src="../js/main.js?v=1222"></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <title>读论文的卡片笔记法 | 花健 · Jian Hua</title>
+  <meta name="description" content="用原子化、可链接的卡片笔记串起研究方向,把"读完就忘"变成可复用的知识网络。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=20260715e" />
 </head>
-<body id="top">
-<a class="skip" href="#main"><span class="zh">跳至正文</span><span class="en" lang="en">Skip to content</span></a>
-<header><div class="wrap bar">
-<a class="brand" href="../index.html"><b>JH</b> Jian Hua</a>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
+      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+    </nav>
+  </header>
 
-<div class="tools">
-<a href="index.html">← 全部笔记</a>
+  <main class="container" style="padding-top:96px;padding-bottom:64px;">
+    <article class="post prose" style="margin:0 auto;">
+      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <p class="post-meta">2026.03 · 研究方法 · Research Method</p>
+      <h1 class="post-title">读论文的卡片笔记法</h1>
 
-<button id="theme" aria-label="深色模式 / Dark mode">◐</button>
-
-</div></div></header>
-<main class="wrap" id="main">
-<article class="prose">
-<time>2026.03</time> · <span class="zh">研究方法</span><span class="en" lang="en">Methods</span><h1>读论文的卡片笔记法</h1>
-<p>文献越读越多,却总记不住、串不起来——这是大多数研究者的常态。本文分享我用的<strong>卡片笔记法(Zettelkasten 思路)</strong>:把每篇论文拆成一张张<strong>原子化、可链接</strong>的卡片,让知识自己长成网络,而不是堆在文件夹里吃灰。</p>
+      <div class="prose">
+      <p>文献越读越多,却总记不住、串不起来——这是大多数研究者的常态。本文分享我用的<strong>卡片笔记法(Zettelkasten 思路)</strong>:把每篇论文拆成一张张<strong>原子化、可链接</strong>的卡片,让知识自己长成网络,而不是堆在文件夹里吃灰。</p>
 
       <h2>1. 为什么记不住</h2>
       <p>传统"一篇一笔记"的问题:笔记以<strong>文献</strong>为单位,而思考以<strong>问题</strong>为单位。等你真要写综述或立题,得翻回十几篇长笔记找那一句话,成本太高,于是干脆重写——知识没有复用。</p>
@@ -75,10 +60,12 @@ try {
 
       <h2>小结</h2>
       <p>卡片笔记法不神奇,它只是把"读"和"用"之间的断层填平:每张卡都是一个可复用的知识单元,链接让它生长。坚持一个月,你会明显感觉文献"长"在了自己脑子里,而不是躺在硬盘里。</p>
-      
-<p><a href="post-1.html">继续阅读 · 用 Three.js 做一个可旋转的 3D 虚拟服装展示 →</a></p>
-<section id="comments"><h2>留言</h2><button id="discuss">加载 GitHub 评论</button>
-<template><script src="https://giscus.app/client.js"
+      </div>
+    </article>
+  </main>
+  <section class="comments container" id="comments">
+    <h2 class="comments-title"><span class="lang-zh">留言</span><span class="lang-en">Comments</span></h2>
+    <script src="https://giscus.app/client.js"
       data-repo="98HJ/98HJ.github.io"
       data-repo-id="R_kgDOTViTQA"
       data-category="Announcements"
@@ -93,7 +80,21 @@ try {
       data-loading="lazy"
       crossorigin="anonymous"
       async>
-    </script></template></section>
-</article></main>
-<footer class="wrap">© <span id="year">2026</span> Jian Hua <a href="#top"><span class="zh">回到顶部</span><span class="en" lang="en">Back to top</span> ↑</a></footer>
-</body></html>
+    </script>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260715h"></script>
+  <script>
+    window.addEventListener('load', function () {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    });
+  </script>
+  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
+  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+</body>
+</html>
