@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261222e" />
+  <link rel="stylesheet" href="css/style.css?v=20261222f" />
 </head>
 <body>
 
@@ -178,55 +178,56 @@
 
     <!-- ===== 论文 ===== -->
     <section class="section container" id="publications">
-      <div>
+      <div class="notes-heading">
         <h2 class="section-title reveal"><span class="lang-zh">期刊论文</span><span class="lang-en">Journal Articles</span></h2>
-        <p class="muted reveal"><span class="lang-zh">按卷期年份排序，点击题名查看原文。</span><span class="lang-en">By issue year. Select a title to visit the publisher. </span><a href="https://orcid.org/0009-0001-9173-520X">ORCID ↗</a></p>
-        <ol class="pub-list">
-          <li class="pub reveal" id="needs">
-            <div class="pub-meta">2027</div>
-            <div class="pub-body">
-              <span class="pub-tag"><span class="lang-zh">包容性设计</span><span class="lang-en">Inclusive design</span></span>
-              <h3 class="pub-title" lang="en"><a href="https://doi.org/10.1016/j.eswa.2026.134757">Uncovering heterogeneous user requirements for inclusive design: An LLM-driven multi-source data fusion framework with entropy-weighted IPA-Kano prioritization</a></h3>
-              <p class="pub-authors">Hongru Chang, <strong>Jian Hua</strong>, Yue Hu, Xuanyu Tao</p>
-              <div class="pub-source"><span><em>Expert Systems with Applications</em> · 334, 134757</span>
-                <a href="https://doi.org/10.1016/j.eswa.2026.134757">DOI ↗</a>
-              </div>
-            </div>
-          </li>
-          <li class="pub reveal" id="costume">
-            <div class="pub-meta">2026</div>
-            <div class="pub-body">
-              <span class="pub-tag"><span class="lang-zh">古代服饰图像生成</span><span class="lang-en">Historical costume generation</span></span>
-              <h3 class="pub-title" lang="en"><a href="https://doi.org/10.35530/IT.077.03.202570">Optimising ancient costume image generation using the stable diffusion model: a focus on dynastic characteristics</a></h3>
-              <p class="pub-authors"><strong>Jian Hua</strong>, Zhi Li, Ruihong Chen, Yu Chen</p>
-              <div class="pub-source"><span><em>Industria Textila</em> · 77 (3)</span>
-                <a href="https://doi.org/10.35530/IT.077.03.202570">DOI ↗</a>
-              </div>
-            </div>
-          </li>
-          <li class="pub reveal" id="sensor">
-            <div class="pub-meta">2025</div>
-            <div class="pub-body">
-              <span class="pub-tag"><span class="lang-zh">织物传感</span><span class="lang-en">Textile sensing</span></span>
-              <h3 class="pub-title" lang="en"><a href="https://doi.org/10.1021/acsaelm.5c01931">Printing of a Seamlessly Integrated PDMS-Fabric Sensor for Human Motion Monitoring</a></h3>
-              <p class="pub-authors">Ying Luo, <strong>Jian Hua</strong>, Zhiruo Zhang, Yanmei Li, Hao Wang, Xuan Tang, Yu Chen</p>
-              <div class="pub-source"><span><em>ACS Applied Electronic Materials</em> · 7 (22), 10431–10437</span>
-                <a href="https://doi.org/10.1021/acsaelm.5c01931">DOI ↗</a>
-              </div>
-            </div>
-          </li>
-          <li class="pub reveal" id="pattern">
-            <div class="pub-meta">2025</div>
-            <div class="pub-body">
-              <span class="pub-tag"><span class="lang-zh">纺织纹样生成</span><span class="lang-en">Textile pattern generation</span></span>
-              <h3 class="pub-title" lang="en"><a href="https://doi.org/10.35530/IT.076.03.2024126">A fast multi-scale textile pattern generation method combining layered loss and convolutional attention</a></h3>
-              <p class="pub-authors">Guodong Xu, Yu Chen, <strong>Jian Hua</strong></p>
-              <div class="pub-source"><span><em>Industria Textila</em> · 76 (3), 397–406</span>
-                <a href="https://doi.org/10.35530/IT.076.03.2024126">DOI ↗</a>
-              </div>
-            </div>
-          </li>
-        </ol>
+        <a class="all-notes" href="https://orcid.org/0009-0001-9173-520X">ORCID ↗</a>
+      </div>
+      <div class="pub-tools" hidden>
+        <label for="pubSearch"><span class="lang-zh">检索论文</span><span class="lang-en">Find articles</span></label>
+        <input type="search" id="pubSearch" autocomplete="off" aria-controls="pubList">
+      </div>
+      <ol class="pub-list" id="pubList">
+        <li class="pub" id="needs">
+          <time datetime="2027">2027</time>
+          <div class="pub-body">
+            <h3 lang="en"><a href="https://doi.org/10.1016/j.eswa.2026.134757">Uncovering heterogeneous user requirements for inclusive design: An LLM-driven multi-source data fusion framework with entropy-weighted IPA-Kano prioritization</a></h3>
+            <p class="pub-authors">Hongru Chang, <strong>Jian Hua</strong>, Yue Hu, Xuanyu Tao</p>
+            <p class="pub-source"><em>Expert Systems with Applications</em> · 334, 134757 <span class="pub-topic"><span class="lang-zh">包容性设计</span><span class="lang-en">Inclusive design</span></span></p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.1016/j.eswa.2026.134757" aria-label="DOI · 10.1016/j.eswa.2026.134757">DOI ↗</a>
+        </li>
+        <li class="pub" id="costume">
+          <time datetime="2026">2026</time>
+          <div class="pub-body">
+            <h3 lang="en"><a href="https://doi.org/10.35530/IT.077.03.202570">Optimising ancient costume image generation using the stable diffusion model: a focus on dynastic characteristics</a></h3>
+            <p class="pub-authors"><strong>Jian Hua</strong>, Zhi Li, Ruihong Chen, Yu Chen</p>
+            <p class="pub-source"><em>Industria Textila</em> · 77 (3) <span class="pub-topic"><span class="lang-zh">古代服饰图像生成</span><span class="lang-en">Historical costume generation</span></span></p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.35530/IT.077.03.202570" aria-label="DOI · 10.35530/IT.077.03.202570">DOI ↗</a>
+        </li>
+        <li class="pub" id="sensor">
+          <time datetime="2025">2025</time>
+          <div class="pub-body">
+            <h3 lang="en"><a href="https://doi.org/10.1021/acsaelm.5c01931">Printing of a Seamlessly Integrated PDMS-Fabric Sensor for Human Motion Monitoring</a></h3>
+            <p class="pub-authors">Ying Luo, <strong>Jian Hua</strong>, Zhiruo Zhang, Yanmei Li, Hao Wang, Xuan Tang, Yu Chen</p>
+            <p class="pub-source"><em>ACS Applied Electronic Materials</em> · 7 (22), 10431–10437 <span class="pub-topic"><span class="lang-zh">织物传感</span><span class="lang-en">Textile sensing</span></span></p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.1021/acsaelm.5c01931" aria-label="DOI · 10.1021/acsaelm.5c01931">DOI ↗</a>
+        </li>
+        <li class="pub" id="pattern">
+          <time datetime="2025">2025</time>
+          <div class="pub-body">
+            <h3 lang="en"><a href="https://doi.org/10.35530/IT.076.03.2024126">A fast multi-scale textile pattern generation method combining layered loss and convolutional attention</a></h3>
+            <p class="pub-authors">Guodong Xu, Yu Chen, <strong>Jian Hua</strong></p>
+            <p class="pub-source"><em>Industria Textila</em> · 76 (3), 397–406 <span class="pub-topic"><span class="lang-zh">纺织纹样生成</span><span class="lang-en">Textile pattern generation</span></span></p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.35530/IT.076.03.2024126" aria-label="DOI · 10.35530/IT.076.03.2024126">DOI ↗</a>
+        </li>
+      </ol>
+      <div class="pub-navigation" hidden>
+        <button type="button" data-step="-1" aria-controls="pubList"><span class="lang-zh">上一页</span><span class="lang-en">Previous</span></button>
+        <span role="status" aria-atomic="true"></span>
+        <button type="button" data-step="1" aria-controls="pubList"><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
       </div>
     </section>
 
@@ -264,12 +265,12 @@
             <span class="blog-more"><span class="lang-zh">阅读笔记</span><span class="lang-en">Read in Chinese</span> <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="blog-card reveal" href="blog/post-5.html" data-category="研究方法">
-          <img class="blog-thumb" src="assets/notes/5.svg" alt="" width="640" height="360" loading="lazy">
+        <a class="blog-card reveal" href="blog/post-7.html" data-category="研究方法">
+          <img class="blog-thumb" src="assets/notes/7.svg" alt="" width="640" height="360" loading="lazy">
           <div class="blog-copy">
-            <div class="blog-meta"><span class="lang-zh">研究方法</span><span class="lang-en">Methods</span><time datetime="2026-03">2026.03</time></div>
-            <h3 class="blog-title"><span class="lang-zh">怎样把一篇论文拆成可复用的卡片</span><span class="lang-en">Turning papers into reusable notes</span></h3>
-            <p class="blog-excerpt"><span class="lang-zh">把研究问题、证据和适用条件写在一起，附可下载的文献卡模板。</span><span class="lang-en">Keep a finding beside its evidence and limits. Includes a downloadable reading template.</span></p>
+            <div class="blog-meta"><span class="lang-zh">研究方法</span><span class="lang-en">Methods</span><time datetime="2026-12">2026.12</time></div>
+            <h3 class="blog-title"><span class="lang-zh">精读一篇论文，先回答这七个问题</span><span class="lang-en">Seven questions for a close reading of a paper</span></h3>
+            <p class="blog-excerpt"><span class="lang-zh">从现有方法读到关键实验，用衣袖传感的例子练习区分观察、解释与证据。</span><span class="lang-en">Separate observations from explanations and evidence with a wearable sensing example.</span></p>
             <span class="blog-more"><span class="lang-zh">阅读笔记</span><span class="lang-en">Read in Chinese</span> <span aria-hidden="true">→</span></span>
           </div>
         </a>
@@ -347,6 +348,7 @@
 
   <!-- 主脚本置于点赞按钮之后:确保 DOM 解析完成后再执行,点赞点击监听才能正确绑定 -->
   <script src="js/main.js?v=20261222d"></script>
+  <script src="js/publications.js?v=20261222f"></script>
   <script src="js/studies.js?v=20261222d"></script>
 </body>
 </html>

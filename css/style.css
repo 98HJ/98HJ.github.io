@@ -429,40 +429,44 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 .card-tags .chip { font-size: .7rem; padding: 3px 11px; margin: 0; }
 
 /* ---------- 论文列表 ---------- */
-.pub-list { list-style: none; margin: 14px 0 0; padding: 0; }
-.pub {
-  position: relative; display: grid; grid-template-columns: 68px 1fr; gap: 20px;
-  align-items: start; background: var(--card); border: 1px solid var(--line);
-  border-radius: 14px; padding: 24px 26px; margin-bottom: 16px;
-  transition: box-shadow .25s, transform .25s, border-color .25s;
+.pub-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pub:not([hidden]) {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 18px; align-items: baseline; padding: 16px 0;
+  border-bottom: 1px solid var(--line); scroll-margin-top: 86px;
 }
-.pub::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-  background: var(--accent); border-radius: 14px 0 0 14px; opacity: 0; transition: opacity .25s;
+.pub:target { background: var(--accent-soft); }
+.pub time { color: var(--accent); font: 600 1.14rem/1.4 var(--serif); }
+.pub-body { overflow-wrap: anywhere; }
+.pub-body h3 { font: 500 1rem/1.45 var(--sans); margin: 0; text-wrap: pretty; }
+.pub-body h3 a { color: var(--ink); }
+.pub-body h3 a:hover, .pub-authors strong { color: var(--accent-dark); }
+.pub-body p { line-height: 1.55; margin: 3px 0 0; font-size: .87rem; color: var(--muted); }
+.pub-source em { color: var(--ink); }
+.pub-topic { display: inline-block; margin-inline-start: .6em; font-size: .8rem; }
+.pub-topic::before { content: "·"; padding-right: .6em; }
+.pub-doi { font-size: .84rem; font-weight: 500; white-space: nowrap; }
+.pub-tools:not([hidden]), .pub-navigation:not([hidden]) {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem;
 }
-.pub:hover { box-shadow: 0 14px 34px var(--shadow); transform: translateY(-2px); border-color: transparent; }
-.pub:hover::before { opacity: 1; }
-.pub-meta {
-  font-family: var(--serif); font-weight: 700; font-size: 1.5rem; line-height: 1;
-  color: var(--accent); padding-top: 2px;
+.pub-tools { margin-bottom: 16px; }
+.pub-navigation { margin-top: 20px; justify-content: center; }
+.pub-tools input, .pub-navigation button {
+  font: inherit; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
 }
-.pub-tag {
-  display: inline-block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line);
-  padding: 3px 11px; border-radius: 999px;
+.pub-tools input { flex: 1; min-width: 0; max-width: 30rem; }
+.pub-navigation button:disabled { opacity: .5; }
+.pub-navigation button:enabled { color: var(--accent-dark); cursor: pointer; }
+.pub-navigation button:enabled:hover { background: var(--accent-soft); }
+@media (max-width: 720px) {
+  .pub:not([hidden]) { grid-template-columns: 1fr auto; gap: 6px; }
+  .pub-body { grid-column: 1 / -1; }
+  .pub-doi { grid-area: 1 / 2; }
+  .pub time { font-size: 1rem; }
+  .pub-topic { display: none; }
+  .pub-tools input { flex-basis: 100%; font-size: 1rem; }
 }
-.pub:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.pub { scroll-margin-top: 96px; }
-.pub-body { min-width: 0; overflow-wrap: anywhere; }
-.pub-title { margin: 8px 0; font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
-.pub-title a { color: var(--ink); }
-.pub-title a:hover, .pub-authors strong { color: var(--accent-dark); }
-.pub-authors { margin: 0 0 14px; color: var(--muted); font-size: .91rem; }
-.pub-source {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; font-size: .92rem;
-}
-.pub-source a { font-weight: 600; white-space: nowrap; }
 #research .cards { grid-template-columns: 1fr; }
 #about .prose { max-width: 100%; line-height: 1.95; }
 #about .prose p:first-child { font-family: var(--serif-cjk); font-size: 1.16rem; }
@@ -650,7 +654,6 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
   .hero-name-en { font-size: 1.3rem; }
   .cards { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
-  .pub { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
   .contact-list li { flex-direction: column; gap: 4px; }
   .contact-label { min-width: 0; }
   .section { padding-block: 44px; }
@@ -710,3 +713,12 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
   .post .prose h2 { font-size: 1.2rem; }
   .post-meta { margin-bottom: 6px; }
 }
+
+
+/* 论文精读七问 */
+.reading-guide section { margin: 32px 0; }
+.reading-guide section h2 { display: flex; gap: 12px; align-items: baseline; }
+.reading-guide h2 span { font: italic 1.25rem var(--serif); color: var(--accent); }
+.reading-guide details { background: var(--bg-alt); border-radius: 10px; padding: 0 18px; }
+.reading-guide summary { color: var(--accent-dark); font-size: .93rem; font-weight: 500; cursor: pointer; padding: 10px 0; }
+.reading-guide details p { margin: 0; padding: 0 0 14px; font-size: .96rem; }

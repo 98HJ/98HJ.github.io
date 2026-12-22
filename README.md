@@ -32,7 +32,7 @@ personal-website/
 `index.html` 的 `<section id="research">` 内,每个 `.card` 是一张卡片,可复制增减(建议 3–4 个)。
 
 ### 3. 论文列表(#publications)
-每个 `<li class="pub">` 是一条论文,填标题、作者、`[PDF]/[Code]/[DOI]` 真实链接;没有的删掉对应 `<a>`。
+在 `index.html` 的 `#pubList` 中按卷期年份倒序添加 `<li class="pub">`。复制一条已有记录，使用唯一的 id，并同步更新年份、标题、作者、期刊、主题以及题名与 DOI 两个链接。超过四篇后，`js/publications.js` 自动开启检索和分页。修改 `pageSize` 可调整每页篇数。
 
 ### 4. 头像
 头像以 base64 data URI 形式存放在 `assets/avatar.js`(由脚本从 `assets/photo.jpg` 生成,`index.html` 末尾引入后注入 `id="siteAvatar"` 的 `<img>`)。纯静态托管无需单独上传图片二进制。

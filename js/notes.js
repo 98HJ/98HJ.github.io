@@ -2,6 +2,7 @@
   const filters = document.querySelector('.note-filters');
   if (filters) {
     const cards = document.querySelectorAll('[data-category].blog-card');
+    const featured = document.querySelector('.note-feature');
     const count = document.querySelector('#noteCount');
     const buttons = filters.querySelectorAll('button');
     filters.hidden = false;
@@ -9,6 +10,7 @@
       const active = event.target.closest('button');
       if (!active) return;
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+      if (featured) featured.classList.toggle('note-feature', !active.value);
       let visible = 0;
       cards.forEach(card => {
         card.hidden = !!active.value && card.dataset.category !== active.value;

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>精读论文，放大查看图表中的证据</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#374e56" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#fbf5e9" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#fbf5e9" stop-opacity=".32"/><stop offset="1" stop-color="#719097" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#c0cfce"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#374e56" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="317" cy="180" r="153" fill="#fbf5e9" opacity=".52" stroke="none"/>
+    <rect x="149" y="59" width="258" height="253" rx="7" transform="rotate(-9 278 185)" fill="#719097"/>
+    <rect x="162" y="70" width="236" height="230" rx="4" transform="rotate(-9 278 185)" fill="url(#weave)" stroke="none"/>
+    <rect x="171" y="40" width="254" height="272" rx="6" fill="#fbf5e9"/>
+    <path d="M201 73H342M200 87H289" stroke-width="7"/>
+    <path d="M202 113H260M202 125H266M202 137H249M202 150H259M202 166H268M202 178H250M202 190H266M202 202H248M202 214H264M202 228H260M202 254H391M202 267H371M202 280H382"/>
+    <path d="M379 40H406V96L392 84L379 96Z" fill="#719097"/>
+    <path d="M446 215L536 285" stroke="#374e56" stroke-width="35"/>
+    <path d="M459 225L535 284" stroke="#719097" stroke-width="24"/>
+    <circle cx="372" cy="165" r="99" fill="#719097" stroke-width="4"/>
+    <circle cx="372" cy="165" r="88" fill="#fbf5e9"/>
+    <path d="M314 153H429M314 180H429M340 104V215M367 104V215M394 104V215M421 104V215" opacity=".3" stroke-dasharray="2 5"/>
+    <path d="M317 118V209H430"/>
+    <path d="M319 195L346 161L372 177L412 116" stroke-width="4" stroke="#719097"/>
+    <g fill="#fbf5e9" stroke-width="3"><circle cx="346" cy="161" r="6"/><circle cx="372" cy="177" r="6"/><circle cx="412" cy="116" r="7"/></g>
+    <circle cx="412" cy="116" r="15" stroke-dasharray="3 5"/>
+    <path d="M484 123L523 105M483 144L540 147M482 167L511 184" stroke-width="3"/>
+  </g>
+</svg>
