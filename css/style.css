@@ -441,16 +441,21 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
   color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line);
   padding: 3px 11px; border-radius: 999px; margin: 0 0 10px;
 }
-.pub-tag--preprint { color: var(--muted); background: var(--bg-alt); }
-.pub-title { margin: 0 0 6px; font-weight: 500; font-size: 1.06rem; line-height: 1.5; color: var(--ink); }
-.pub-authors { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
-.pub-links { margin: 0; }
-.pub-links a {
-  display: inline-block; font-size: .8rem; margin-right: 8px;
-  padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px;
-  color: var(--accent); transition: background .2s, border-color .2s, color .2s;
+.pub:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pub { scroll-margin-top: 96px; }
+.pub-body { min-width: 0; overflow-wrap: anywhere; }
+.pub-title { margin: 8px 0; font-weight: 600; font-size: 1.08rem; line-height: 1.5; }
+.pub-title a { color: var(--ink); }
+.pub-title a:hover, .pub-authors strong { color: var(--accent-dark); }
+.pub-authors { margin: 0 0 14px; color: var(--muted); font-size: .91rem; }
+.pub-source {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; font-size: .92rem;
 }
-.pub-links a:hover { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; }
+.pub-source a { font-weight: 600; white-space: nowrap; }
+#research .card { display: flex; flex-direction: column; }
+#research .card-tags { margin-top: auto; padding-top: 18px; }
+#research .chip { font-size: .8rem; padding: 6px 12px; }
 
 /* ---------- 笔记 / 博客 ---------- */
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -546,7 +551,7 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
   .hero-name-en { font-size: 1.3rem; }
   .cards { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
-  .pub { grid-template-columns: 50px 1fr; }
+  .pub { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
   .contact-list li { flex-direction: column; gap: 2px; }
   .contact-label { min-width: 0; }
   .section { padding: 56px 0; }
