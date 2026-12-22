@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>文献阅读卡与证据关联</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#565843" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#fff9ed" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#fff9ed" stop-opacity=".32"/><stop offset="1" stop-color="#989979" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#d4d0ba"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#565843" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="301" cy="178" r="149" fill="#fff9ed" opacity=".5" stroke="none"/>
+    <g transform="rotate(-15 245 189)"><rect x="123" y="75" width="220" height="222" rx="9" fill="#989979"/><rect x="140" y="93" width="180" height="166" fill="url(#weave)"/></g>
+    <g transform="rotate(9 338 179)"><rect x="211" y="58" width="259" height="242" rx="8" fill="#d4d0ba"/></g>
+    <rect x="191" y="72" width="259" height="224" rx="7" fill="#fff9ed"/>
+    <rect x="216" y="100" width="113" height="12" rx="6" fill="#565843"/>
+    <path d="M216 138H416M216 158H387M216 177H410M216 249H409M216 270H303"/>
+    <path d="M218 206H355" stroke="#989979" stroke-width="18" opacity=".6"/><path d="M218 206H340"/>
+    <path d="M349 207C434 206 448 121 526 121M349 207Q455 197 530 264" stroke-dasharray="6 6"/>
+    <circle cx="349" cy="207" r="8" fill="#565843"/>
+    <circle cx="526" cy="121" r="23" fill="#989979"/><circle cx="530" cy="264" r="16" fill="#fff9ed"/>
+    <path d="M376 89V59C376 29 412 29 412 59V115C412 136 387 136 387 115V62" stroke-width="6"/>
+  </g>
+</svg>

@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="css/style.css?v=20261222e" />
 </head>
 <body>
 
@@ -232,37 +232,47 @@
 
     <!-- ===== 笔记 / 博客 ===== -->
     <section class="section container" id="notes">
-      <div>
-        <h2 class="section-title reveal"><span class="lang-zh">笔记</span><span class="lang-en">Notes</span></h2>
-        <p class="muted reveal"><span class="lang-zh">从传感器标定到可穿戴系统原型，也记录三维服装展示的实践。</span><span class="lang-en">Notes on sensor calibration, wearable prototypes, and 3D garment visualization.</span></p>
-        <div class="blog-grid">
-          <a class="blog-card reveal" href="blog/post-2.html">
-            <div class="blog-thumb blog-thumb-2" aria-hidden="true"></div>
-            <div class="blog-meta">2026.06 · <span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearable Systems</span></div>
-            <h3 class="blog-title"><span class="lang-zh">可穿戴系统入门：从柔性传感器到数据可视化</span><span class="lang-en">Wearable Systems 101: From Flexible Sensors to Data Viz</span></h3>
-            <p class="blog-excerpt"><span class="lang-zh">从柔性传感器选型出发，逐步完成信号采集、无线传输和实时波形显示。</span><span class="lang-en">Choose a flexible sensor, acquire its signal, and stream readings wirelessly to a live plot.</span></p>
-            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
-          </a>
-          <a class="blog-card reveal" href="blog/post-3.html">
-            <div class="blog-thumb blog-thumb-4" aria-hidden="true"></div>
-            <div class="blog-meta">2026.05 · <span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearable Systems</span></div>
-            <h3 class="blog-title"><span class="lang-zh">柔性压力传感器的标定与噪声处理</span><span class="lang-en">Calibration & Noise of Flexible Pressure Sensors</span></h3>
-            <p class="blog-excerpt"><span class="lang-zh">从桥式电路的输出读数开始，拟合压力标定曲线，再检查噪声与零点漂移。</span><span class="lang-en">Fit a calibration curve to bridge circuit readings and check the signal for noise and zero drift.</span></p>
-            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
-          </a>
-          <a class="blog-card reveal" href="blog/post-1.html">
-            <div class="blog-thumb blog-thumb-1" aria-hidden="true"></div>
-            <div class="blog-meta">2026.07 · <span class="lang-zh">服装数字化</span><span class="lang-en">Digital Fashion</span></div>
-            <h3 class="blog-title"><span class="lang-zh">用 Three.js 做一个可旋转的 3D 虚拟服装展示</span><span class="lang-en">A Rotatable 3D Garment Viewer with Three.js</span></h3>
-            <p class="blog-excerpt"><span class="lang-zh">用 Three.js 加载 glTF 服装模型，设置相机、灯光与轨道控制器，观察不同角度下的面料细节。</span><span class="lang-en">Load a glTF garment in Three.js and adjust the camera, lighting, and orbit controls to inspect fabric details.</span></p>
-            <span class="blog-more"><span class="lang-zh">阅读更多 →</span><span class="lang-en">Read more →</span></span>
-          </a>
-        </div>
-        <div class="notes-more reveal">
-          <a class="btn btn-ghost" href="blog/index.html">
-            <span class="lang-zh">查看全部笔记</span><span class="lang-en">All Notes</span> →
-          </a>
-        </div>
+      <div class="notes-heading">
+        <h2 class="section-title reveal"><span class="lang-zh">研究笔记</span><span class="lang-en">Research Notes</span></h2>
+        <a class="all-notes" href="blog/index.html"><span class="lang-zh">全部笔记</span><span class="lang-en">All notes</span> →</a>
+      </div>
+      <div class="blog-grid">
+        <a class="blog-card note-feature reveal" href="blog/post-6.html" data-category="可穿戴系统">
+          <img class="blog-thumb" src="assets/notes/6.svg" alt="" width="640" height="360" loading="lazy">
+          <div class="blog-copy">
+            <div class="blog-meta"><span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearables</span><time datetime="2026-12">2026.12</time></div>
+            <h3 class="blog-title"><span class="lang-zh">一件衣袖，如何记录屈肘动作？</span><span class="lang-en">How can a sleeve capture an elbow bend?</span></h3>
+            <p class="blog-excerpt"><span class="lang-zh">从袖型和传感器布点出发，拖动时间轴，看看两路信号为什么会错位。</span><span class="lang-en">Explore how sleeve fit and sensor placement affect a recording, then align two signals in an interactive example.</span></p>
+            <span class="blog-more"><span class="lang-zh">阅读互动笔记</span><span class="lang-en">Interactive note in Chinese</span> <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="blog-card reveal" href="blog/post-2.html" data-category="可穿戴系统">
+          <img class="blog-thumb" src="assets/notes/2.svg" alt="" width="640" height="360" loading="lazy">
+          <div class="blog-copy">
+            <div class="blog-meta"><span class="lang-zh">可穿戴系统</span><span class="lang-en">Wearables</span><time datetime="2026-06">2026.06</time></div>
+            <h3 class="blog-title"><span class="lang-zh">从柔性传感器到实时波形</span><span class="lang-en">From flexible sensors to live signals</span></h3>
+            <p class="blog-excerpt"><span class="lang-zh">沿着一次屈肘的信号，逐步检查采集、蓝牙传输和屏幕显示。</span><span class="lang-en">Follow an elbow bend through sampling, Bluetooth transmission, and display.</span></p>
+            <span class="blog-more"><span class="lang-zh">阅读笔记</span><span class="lang-en">Read in Chinese</span> <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="blog-card reveal" href="blog/post-1.html" data-category="服装数字化">
+          <img class="blog-thumb" src="assets/notes/1.svg" alt="" width="640" height="360" loading="lazy">
+          <div class="blog-copy">
+            <div class="blog-meta"><span class="lang-zh">服装数字化</span><span class="lang-en">Digital fashion</span><time datetime="2026-07">2026.07</time></div>
+            <h3 class="blog-title"><span class="lang-zh">用 Three.js 展示一件三维服装</span><span class="lang-en">A 3D garment viewer with Three.js</span></h3>
+            <p class="blog-excerpt"><span class="lang-zh">让旋转中心落在衣服上，调好相机与光线，看清侧缝、肩线和下摆。</span><span class="lang-en">Center the orbit on the garment and light the seams, shoulders, and hem.</span></p>
+            <span class="blog-more"><span class="lang-zh">阅读笔记</span><span class="lang-en">Read in Chinese</span> <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="blog-card reveal" href="blog/post-5.html" data-category="研究方法">
+          <img class="blog-thumb" src="assets/notes/5.svg" alt="" width="640" height="360" loading="lazy">
+          <div class="blog-copy">
+            <div class="blog-meta"><span class="lang-zh">研究方法</span><span class="lang-en">Methods</span><time datetime="2026-03">2026.03</time></div>
+            <h3 class="blog-title"><span class="lang-zh">怎样把一篇论文拆成可复用的卡片</span><span class="lang-en">Turning papers into reusable notes</span></h3>
+            <p class="blog-excerpt"><span class="lang-zh">把研究问题、证据和适用条件写在一起，附可下载的文献卡模板。</span><span class="lang-en">Keep a finding beside its evidence and limits. Includes a downloadable reading template.</span></p>
+            <span class="blog-more"><span class="lang-zh">阅读笔记</span><span class="lang-en">Read in Chinese</span> <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
     </section>
 

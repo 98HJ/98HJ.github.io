@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>衣袖上的形变与传感信号</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#36554e" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#f9f5e9" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#f9f5e9" stop-opacity=".32"/><stop offset="1" stop-color="#78958a" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#c5d2c8"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#36554e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="307" cy="183" r="146" fill="#f9f5e9" opacity=".5" stroke="none"/>
+    <circle cx="307" cy="183" r="157" stroke-dasharray="2 9" opacity=".45"/>
+    <path d="M78 44L226 213Q261 252 302 226L504 91" stroke-dasharray="6 9"/>
+    <path id="sleeve" d="M106 0L232 0L303 150Q341 130 387 108L474 63L522 149L328 293Q262 337 208 266L63 42Z" fill="#78958a"/>
+    <use href="#sleeve" fill="url(#weave)"/>
+    <path d="M232 0L303 150L262 208L267 155L192 0M303 150L369 136L406 99Z" fill="#36554e" stroke="none" opacity=".45"/>
+    <path d="M90 19L236 245Q265 286 305 260L509 125" stroke="#f9f5e9" stroke-dasharray="5 6"/>
+    <path d="M266 133L233 174M303 150L217 194M301 152L248 215M294 157L283 215M310 160L333 205M311 160L376 162" opacity=".65"/>
+    <path d="M458 71L498 49L549 131L511 158Z" fill="#f9f5e9"/>
+    <path d="M470 67L521 148M480 61L531 142M490 56L540 136" stroke="#78958a" stroke-width="6"/>
+    <path d="M184 188Q251 329 364 238" stroke="#36554e" stroke-width="31"/>
+    <path d="M184 188Q251 329 364 238" stroke="#f9f5e9" stroke-width="2.4" stroke-dasharray="3 6"/>
+    <g fill="#f9f5e9" stroke-width="4"><circle cx="184" cy="188" r="10"/><circle cx="263" cy="268" r="13"/><circle cx="364" cy="238" r="10"/></g>
+    <circle cx="263" cy="268" r="23" stroke="#f9f5e9" opacity=".8"/>
+    <path d="M365 238H415L432 221L446 260L469 183L489 278L506 213L520 238H597" stroke-width="3"/>
+    <circle cx="597" cy="238" r="5" fill="#36554e"/>
+    <path d="M150 216A136 136 0 0 0 239 310M145 231L150 216L165 221M228 297L239 310L222 316" stroke-width="2.5"/>
+  </g>
+</svg>

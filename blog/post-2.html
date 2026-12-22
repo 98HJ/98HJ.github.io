@@ -5,79 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>可穿戴系统入门:从柔性传感器到数据可视化 | 花健 · Jian Hua</title>
-  <meta name="description" content="梳理一条可穿戴系统的最小可行链路:采集—传输—可视化,以及选型与常见坑。" />
+  <title>从柔性传感器到实时波形 | 花健 · Jian Hua</title>
+  <meta name="description" content="沿着一次屈肘的信号，逐步检查采集、蓝牙传输和屏幕显示。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
       <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
     </nav>
   </header>
-
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.06 · 可穿戴系统 · Wearable Systems</p>
-      <h1 class="post-title">可穿戴系统入门:从柔性传感器到数据可视化</h1>
-
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">可穿戴系统 · <time datetime="2026-06">2026.06</time></p>
+          <h1 class="post-title">从柔性传感器到实时波形</h1>
+        </div>
+        <img src="../assets/notes/2.svg" width="640" height="360" alt="">
+      </header>
       <div class="prose">
-      <p>可穿戴系统的本质,是把<strong>人体信号</strong>变成<strong>可读的数据</strong>。听起来高深,但拆开看,它几乎总是一条相同的链路:<strong>感知 → 调理/采集 → 传输 → 可视化</strong>。本文用这条链路串起选型思路与常见坑,给第一次搭系统的你一个地图。</p>
-
-      <h2>1. 一条最小可行链路</h2>
-      <p>不论做的是心率衣、姿态裤还是手势手套,都可以画成同一张图:</p>
-      <div class="code-block"><code>柔性传感器 → 信号调理 → MCU(ADC) → 无线(BLE) → 手机/网页 → 图表</code></div>
-      <p>每一环都有现成模块,真正难的不是"让灯亮",而是让数据<strong>稳定、可解释</strong>。下面逐环说。</p>
-
-      <h2>2. 柔性传感器选型</h2>
-      <p>常见的柔性传感机制有三种,各有侧重:</p>
-      <ul>
-        <li><strong>电阻/压阻式</strong>(如导电织物、Velostat):受压电阻变化,便宜、易缝进布料,但迟滞和非线性明显。</li>
-        <li><strong>电容式</strong>:对接近/形变敏感,功耗低、动态好,但易受湿度与电磁干扰。</li>
-        <li><strong>应变片/液态金属</strong>:量程与精度更好,工艺门槛高一些。</li>
-      </ul>
-      <p>经验法则:先做<strong>原型验证</strong>选压阻织物,追求精度再上电容或应变方案。</p>
-
-      <h2>3. 信号调理与采集</h2>
-      <p>传感器出来的信号往往很弱、很脏。调理电路做三件事:</p>
-      <ul>
-        <li><strong>放大</strong>:用仪表放大器(INA)把 mV 级信号抬到 ADC 友好区间。</li>
-        <li><strong>滤波</strong>:硬件 RC 低通先挡掉高频噪声,软件再做平滑。</li>
-        <li><strong>偏置</strong>:把双极性信号搬到 ADC 的 0–Vref 范围内。</li>
-      </ul>
-      <p>MCU 侧用 <strong>ADC</strong> 采样,注意采样率与分辨率够用即可——动作信号几十 Hz 就够,不必盲目追高。</p>
-
-      <h2>4. 无线传输</h2>
-      <p> wearable 多半用 <strong>BLE(Bluetooth Low Energy)</strong>:手机直连、功耗低。把采样值打包成特征值(Characteristic)周期广播,网页端可用 <code>Web Bluetooth</code> 直接收(注意仅 HTTPS/localhost 可用)。</p>
-      <div class="code-block"><code>// 伪代码:每 50ms 发一帧
-setInterval(() =&gt; {
-  const frame = readSensors();      // 读 ADC
-  characteristic.writeValue(frame); // BLE 发出
-}, 50);</code></div>
-
-      <h2>5. 数据可视化</h2>
-      <p>数据到手机/网页后,先画出来才有意义。最小方案:</p>
-      <ul>
-        <li><strong>串口绘图</strong>:开发阶段用串口监视器看波形,最快定位问题。</li>
-        <li><strong>网页图表</strong>:用轻量库(如 Chart.js)做滚动折线,实时显示各通道。</li>
-        <li><strong>标注事件</strong>:让用户点"开始动作"打标,后面做动作识别才有标签。</li>
-      </ul>
-
-      <h2>6. 常见坑</h2>
-      <ul>
-        <li><strong>运动伪影</strong>:衣服滑动、电缆拽动都会伪造信号。固定走线、贴紧皮肤能缓解。</li>
-        <li><strong>基线漂移</strong>:温度/出汗让零点慢慢漂。要做<strong>归零/高通</strong>。</li>
-        <li><strong>供电噪声</strong>:电机、开关电源会串进模拟端。模拟/数字分开供电、加磁珠。</li>
-        <li><strong>蓝牙丢包</strong>:别把帧发太大太密,留出余量。</li>
-      </ul>
-
-      <h2>小结</h2>
-      <p>把系统想成一条链路,每环都可独立替换与标定,问题就好定位了。其中<strong>传感器标定与噪声处理</strong>往往最耗时,下一篇就以柔性压力传感器为例,拆一遍完整流程——见 <a href="post-3.html">《柔性压力传感器的标定与噪声处理》</a>。</p>
+        <p>弯一下手肘，屏幕上出现一个波峰。怎样判断它来自袖子拉伸、导线被拉动，还是无线数据晚到？搭可穿戴原型时，可以沿着信号经过的每一环做一次检查。</p>
+        <h2>从要测的量开始选传感器</h2>
+        <p>如果想知道袖子拉长了多少，可以沿拉伸方向布置应变传感器。如果关心的是袖口对手臂的压力，则要让压力传感器贴合接触面。两者可能在同一时刻给出响应，代表的物理量却不同。</p>
+        <p>选型时把量程、弯折后的基线、固定方式和走线空间放在一起考虑。先在小样上拉伸、弯折和轻压，记录哪些操作也会触发读数。</p>
+        <h2>先把一条有线通道跑通</h2>
+        <p>以电阻式传感器为例，可以通过分压电路将阻值变化转换为电压。接入模数转换器（ADC）后，先在串口画出原始读数。观察静止时的波动、动作时的范围和回到起点后的残余偏移。</p>
+        <ul>
+          <li>曲线顶端被截平时，先核对输入量程和增益。饱和的数据无法通过后期平滑恢复。</li>
+          <li>保持衣袖不动，单独轻触走线。若出现明显跳变，先检查接头和应力释放位置。</li>
+          <li>比较不同采样设置下同一动作的细节。记录实际采样间隔，别只保存设置值。</li>
+        </ul>
+        <h2>给每帧数据一个身份</h2>
+        <p>将序号、设备采样时间和传感器读数放在同一帧里。下面是演示格式，三行对应三次采样。</p>
+        <pre class="code-block"><code>seq,t_device_ms,raw_adc
+41,820,507
+42,840,521
+44,880,549</code></pre>
+        <p>第 43 帧没有出现在记录中。先在图上留下缺口，再比对设备端日志。只看这三行，无法判断缺帧发生在采集、传输还是写文件时。</p>
+        <h2>让接收端订阅数据</h2>
+        <p>使用低功耗蓝牙（BLE）时，可以让设备把采样帧放入支持通知的 GATT 特征值。浏览器连接设备、取得对应的 <code>characteristic</code> 后，再订阅通知。下面约定每帧 8 字节，按小端序存放 2 字节序号、4 字节时间和 2 字节读数。</p>
+        <pre class="code-block"><code>characteristic.addEventListener('characteristicvaluechanged', event =&gt; {
+  const frame = event.target.value;
+  if (frame.byteLength !== 8) return;
+  const seq = frame.getUint16(0, true);
+  const time = frame.getUint32(2, true);
+  const adc = frame.getUint16(6, true);
+  console.log(seq, time, adc);
+});
+await characteristic.startNotifications();</code></pre>
+        <p>Web Bluetooth 的浏览器支持有限。测试前先看 <a href="https://developer.mozilla.org/en-US/docs/Web/API/BluetoothRemoteGATTCharacteristic/startNotifications">MDN 的通知接口与兼容性说明</a>。不支持时，可以先用串口记录同样的字段，独立检查数据。</p>
+        <h2>把时间画对</h2>
+        <p>横轴用设备的采样时间，另存接收端的到达时间。若前者间隔均匀、后者成批出现，画图时按到达时间排点就会把一段平缓的动作画成突变。最后在曲线上标出静止、屈肘、保持和伸直，逐段核对。</p>
       </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-3.html">柔性压力传感器的标定与噪声处理 →</a>
+      </nav>
     </article>
   </main>
   <section class="comments container" id="comments">
@@ -102,16 +95,11 @@ setInterval(() =&gt; {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
     </div>
   </footer>
   <script src="../js/main.js?v=20261222d"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+  <script src="../js/notes.js?v=20261222e"></script>
 </body>
 </html>

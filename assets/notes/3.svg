@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>分层压力传感器与加载曲线</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#744e4b" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#fcf2df" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#fcf2df" stop-opacity=".32"/><stop offset="1" stop-color="#b8847c" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#e0c4be"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#744e4b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="258" cy="177" r="151" fill="#fcf2df" opacity=".5" stroke="none"/>
+    <path d="M105 115V241M415 115V241M260 180V308" stroke-dasharray="4 6"/>
+    <path d="M105 248V262L260 326L415 262V248Z" fill="#744e4b"/>
+    <path d="M105 248L260 187L415 248L260 312Z" fill="#b8847c"/>
+    <path d="M105 180L260 119L415 180L260 244Z" fill="#fcf2df"/>
+    <path d="M145 180L261 134L374 180L260 228Z" fill="#b8847c"/>
+    <path d="M171 180L257 147L277 155L196 189L217 197L300 164L321 173L240 207L261 215L345 181" stroke-width="5" stroke="#fcf2df"/>
+    <path d="M105 111V124L260 188L415 124V111Z" fill="#744e4b"/>
+    <path id="panel" d="M105 111L260 50L415 111L260 175Z" fill="#b8847c"/>
+    <use href="#panel" fill="url(#weave)"/>
+    <path d="M260 20V104M244 87L260 104L276 87M192 39V114M178 99L192 114L206 99M328 39V114M314 99L328 114L342 99" stroke-width="4"/>
+    <path d="M457 103V239H597M457 239C531 238 522 177 578 124M457 239C478 142 519 153 578 124" stroke-width="3"/>
+    <path d="M518 91V248" stroke-dasharray="4 6"/>
+    <circle cx="518" cy="149" r="7" fill="#fcf2df"/><circle cx="518" cy="213" r="7" fill="#fcf2df"/>
+  </g>
+</svg>

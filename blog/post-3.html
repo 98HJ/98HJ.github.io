@@ -6,83 +6,72 @@
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <title>柔性压力传感器的标定与噪声处理 | 花健 · Jian Hua</title>
-  <meta name="description" content="从桥式电路到漂移补偿,记录一次织物压力传感器标定的完整流程与噪声处理方法。" />
+  <meta name="description" content="从受力面积算起，分开记录加载和卸载，再用独立数据检查误差。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
       <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
     </nav>
   </header>
-
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.05 · 可穿戴系统 · Wearable Systems</p>
-      <h1 class="post-title">柔性压力传感器的标定与噪声处理</h1>
-
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">可穿戴系统 · <time datetime="2026-05">2026.05</time></p>
+          <h1 class="post-title">柔性压力传感器的标定与噪声处理</h1>
+        </div>
+        <img src="../assets/notes/3.svg" width="640" height="360" alt="">
+      </header>
       <div class="prose">
-      <p>标定决定了一个传感器"说不说真话"。一块没标定的柔性压力片,读出来的数字既无单位也不可比。本文以<strong>压阻织物压力传感器</strong>为例,记录一次从桥式电路到漂移补偿的完整标定流程,并给出可直接用的噪声处理思路。</p>
+        <p>一块柔性压力传感器在桌面上压到某个读数，缝进袖口后，同样的读数还代表同样的压力吗？标定时需要一起记录传感器、电路和接触条件。</p>
+        <h2>先算清施力面积</h2>
+        <p>测力计给出的是力。若压头平整、完整接触且载荷沿法向施加，平均压力可以用力除以接触面积来估算。例如，2 N 作用在 4 cm² 的面积上，对应 5 kPa。若实际只接触一半面积，这个换算就需要重做。</p>
+        <pre class="code-block"><code>4 cm² = 0.0004 m²
+2 N / 0.0004 m² = 5,000 Pa = 5 kPa</code></pre>
+        <h2>把电路接法画在记录旁边</h2>
+        <p>以分压读出为例，传感电阻接激励电压，固定电阻接地，读取两者之间的电压。忽略采集端负载时，输出为 <code>Vout = Vexc × Rfixed / (Rsensor + Rfixed)</code>。两只电阻换位后，读数随阻值变化的方向也会反过来。</p>
+        <p>若使用电桥，分别写出两侧中点的分压，再按差分输入端的接法相减。记录激励电压、放大倍数和 ADC 参考电压，便于复查数据。</p>
+        <h2>把加载和卸载分开画</h2>
+        <ol>
+          <li>先记录空载读数和接触面的材料，再在器件量程内选几档载荷。</li>
+          <li>逐级加载，在每档记录稳定段和达到稳定所需的时间。随后按相反顺序卸载。</li>
+          <li>重复完整循环，保留每一轮的编号。比较同一压力下两个方向的读数差，观察迟滞。</li>
+        </ol>
+        <h2>用一组独立读数检查映射</h2>
+        <p>以下示例只演示单调加载段的分段线性插值。四个标定点和一个检查点都是假设值。读数 350 落在 300 与 500 之间，估算压力为 6.25 kPa。</p>
+        <pre class="code-block"><code>import numpy as np
 
-      <h2>1. 为什么必须标定</h2>
-      <p>压阻材料批次差异大、迟滞明显,同一压力下不同样品读数能差一倍。标定就是建立<strong>物理量(压力)↔ 读数(电压/ADC)</strong>的映射,让数据可解释、可跨器件比较。</p>
-
-      <h2>2. 桥式电路与激励</h2>
-      <p>单个压阻元件直接分压,温漂和线阻会污染信号。更稳的做法是用<strong>半桥/全桥</strong>:把传感元件与参考电阻组成惠斯通电桥,输出差分电压,抵消共模漂移。</p>
-      <div class="code-block"><code>Vout = Vexc * (R_sensor - R_ref) / (R_sensor + R_ref)</code></div>
-      <p>用<strong>恒流源</strong>或稳定基准给桥供电,比直接接 VCC 更抗电源波动。</p>
-
-      <h2>3. 标定流程</h2>
-      <p>准备一组已知压力的标准砝码(或商用测力计),逐步加载并记录:</p>
-      <ul>
-        <li>从 0 开始,按 5/10/20/50/100 kPa 逐级加载,每级稳定 2–3 秒再读。</li>
-        <li>再逐级卸载,得到"加载—卸载"两条曲线,用以评估<strong>迟滞</strong>。</li>
-        <li>每组重复 3 次取平均,降低随机误差。</li>
-      </ul>
-
-      <h2>4. 拟合映射</h2>
-      <p>把"压力—读数"点画出来,低段近似线性,高段常饱和。两步拟合:</p>
-      <ul>
-        <li>先看 <strong>线性回归</strong>,看 R² 够不够;</li>
-        <li>不够就用<strong>多项式(2–3 次)</strong>或分段线性,弯曲处更准。</li>
-      </ul>
-      <p>下面用 Python 做一次二次多项式拟合:</p>
-      <div class="code-block"><code>import numpy as np
-x = np.array([0, 5, 10, 20, 50, 100])   # 已知压力 kPa
-y = np.array([12, 130, 240, 460, 880, 1200])  # 对应 ADC 读数
-coef = np.polyfit(y, x, 2)             # 以读数为自变量,反推压力
-pressure = np.polyval(coef, raw_adc)   # 之后实时换算</code></div>
-
-      <h2>5. 噪声来自哪里</h2>
-      <ul>
-        <li><strong>热噪声/约翰逊噪声</strong>:电阻本身,可用平均抑制。</li>
-        <li><strong>接触噪声</strong>:织物与电极接触微动,表现为"沙沙"高频抖动。</li>
-        <li><strong>电磁干扰(EMI)</strong>:附近电机、开关电源串入 50/100 Hz 及其谐波。</li>
-        <li><strong>运动伪影</strong>:不是真噪声,但是最容易被误当成信号的假象。</li>
-      </ul>
-
-      <h2>6. 滤波策略</h2>
-      <ul>
-        <li><strong>移动平均 / 指数平滑</strong>:最简单,压高频抖动,但会拖慢响应。</li>
-        <li><strong>中值滤波</strong>:对偶发尖刺(接触火花)特别有效,保留阶跃。</li>
-        <li><strong>带阻( notch )</strong>:专门抠掉 50 Hz 工频干扰。</li>
-        <li><strong>卡尔曼(lite)</strong>:有模型时更优,但参数要调,新手先用前三种。</li>
-      </ul>
-
-      <h2>7. 漂移补偿</h2>
-      <p>温升/出汗让零点慢慢漂。两个实用办法:</p>
-      <ul>
-        <li><strong>上电归零</strong>:每次开机采一段静息值作基准减去。</li>
-        <li><strong>高通/去趋势</strong>:对慢漂做高通,保留快速压力变化(适合动作识别)。</li>
-      </ul>
-
-      <h2>小结</h2>
-      <p>标定的目标不是"曲线完美",而是让后续算法拿到<strong>有单位、可比较、低漂移</strong>的信号。把桥路、标定表、滤波三件事做对,柔性传感的数据质量会立刻上一个台阶。</p>
+adc = [100, 300, 500, 700]
+kpa = [0, 5, 10, 15]
+raw = 350
+if not adc[0] &lt;= raw &lt;= adc[-1]:
+    raise ValueError("读数超出标定范围")
+estimate = np.interp(raw, adc, kpa)
+print(estimate)  # 6.25</code></pre>
+        <p>把未参与拟合的一整轮加载作为检查数据，分别报告各档误差。若卸载曲线明显偏离加载曲线，要单独评估两个方向，避免用一个平均误差掩盖差异。</p>
+        <h2>区分噪声、漂移和真实变化</h2>
+        <ul>
+          <li><strong>孤立尖峰</strong>可以先对照接头或走线的扰动记录，再比较中值滤波前后的波形。</li>
+          <li><strong>高频抖动</strong>可以尝试短窗口移动平均，同时查看动作起点延迟了多少。</li>
+          <li><strong>长时间保持</strong>时要保留原始值。高通滤波会削弱持续压力，不能把所有缓慢变化都当成漂移。</li>
+        </ul>
+        <p>最后把传感器装回衣袖，复查弯曲、缝线预紧和衬垫对零点的影响。桌面上的标定范围和穿着时的适用条件要分别写明。</p>
       </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-6.html">一件衣袖，如何记录屈肘动作？ →</a>
+      </nav>
     </article>
   </main>
   <section class="comments container" id="comments">
@@ -107,16 +96,11 @@ pressure = np.polyval(coef, raw_adc)   # 之后实时换算</code></div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
     </div>
   </footer>
   <script src="../js/main.js?v=20261222d"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+  <script src="../js/notes.js?v=20261222e"></script>
 </body>
 </html>

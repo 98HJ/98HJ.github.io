@@ -5,84 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>用 Blender 批量导出服装数字资产 | 花健 · Jian Hua</title>
-  <meta name="description" content="用 Python 脚本把多件服装批量、标准化地导出为 glTF 资产,打通下游引擎与网页展示。" />
+  <title>用 Blender 批量导出服装模型 | 花健 · Jian Hua</title>
+  <meta name="description" content="每件衣服对应一个集合。用 Python 逐件导出 GLB，检查配件、比例与材质。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
       <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
     </nav>
   </header>
-
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.04 · 服装数字化 · Digital Fashion</p>
-      <h1 class="post-title">用 Blender 批量导出服装数字资产</h1>
-
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">服装数字化 · <time datetime="2026-04">2026.04</time></p>
+          <h1 class="post-title">用 Blender 批量导出服装模型</h1>
+        </div>
+        <img src="../assets/notes/4.svg" width="640" height="360" alt="">
+      </header>
       <div class="prose">
-      <p>做数字服装常要在 Blender 里管理几十件 garment,手工导出又慢又易错。本文用一段 <strong>Python 脚本</strong>把"导出"变成一键操作:遍历集合、统一规范、批量写出标准 glTF,直接喂给网页或游戏引擎。</p>
+        <p>同一份 Blender 文件里放了多件样衣，导出后却发现每个 GLB 都带着整间工作室。问题通常出在导出范围。这里把每件衣服放在单独的集合里，明确指定每一次导出的对象。</p>
+        <h2>先整理一件，再批量处理</h2>
+        <p>把衣服、纽扣和拉链放入名为 <code>garment_jacket_01</code> 的顶层集合，第二件另建一个集合。地面、灯光和参照人体留在其他集合。先用一件静态样衣确定比例、朝向和原点，再检查其余样衣是否一致。</p>
+        <h2>按集合选择对象</h2>
+        <p>以下示例适用于已经保存的工程，需在对象模式下运行，并启用 glTF 导出功能。请先用工程副本测试。脚本只处理当前场景中以 <code>garment_</code> 开头的顶层集合，要求其中的对象可见且可选，结果写入工程旁新建的目录。</p>
+        <pre class="code-block"><code>import bpy
+from pathlib import Path
+from tempfile import mkdtemp
 
-      <h2>1. 为什么需要批量</h2>
-      <p>当资产数量上十,手工点"导出"会出三种问题:命名不一致、原点/单位忘了统一、漏导或重复导。脚本把这些变成<strong>确定性过程</strong>——同样输入永远同样输出,可重复、可审查。</p>
+if not bpy.data.is_saved or bpy.context.mode != 'OBJECT':
+    raise RuntimeError('先保存工程并切换到对象模式')
 
-      <h2>2. 先定资产规范</h2>
-      <p>批量前先约定,后面才不乱:</p>
-      <ul>
-        <li><strong>格式</strong>:glTF / GLB(自包含、引擎友好)。</li>
-        <li><strong>单位</strong>:米;<strong>轴向</strong>:+Y 向上。</li>
-        <li><strong>原点</strong>:每件的几何中心,方便下游"框住"。</li>
-        <li><strong>命名</strong>:<code>garment_&lt;类别&gt;_&lt;编号&gt;.glb</code>,如 <code>garment_jacket_01.glb</code>。</li>
-      </ul>
-
-      <h2>3. 遍历集合导出</h2>
-      <p>把每一件衣服放在独立 Collection,脚本遍历它们逐个导出:</p>
-      <div class="code-block"><code>import bpy, os
-
-out = "/path/to/assets"
-for col in bpy.data.collections:
-    # 只处理以 garment_ 开头的集合
-    if not col.name.startswith("garment_"):
-        continue
-    # 隐藏其他,仅显示当前集合
-    for c in bpy.data.collections:
-        c.hide_render = (c is not col)
-    bpy.ops.export_scene.gltf(
-        filepath=os.path.join(out, col.name + ".glb"),
-        use_selection=False,
-        export_format='GLB',
-        export_yup=True,
-        export_draco_mesh_compression_enable=True,
-    )
-    print("exported", col.name)</code></div>
-
-      <h2>4. 导出前自动整理</h2>
-      <p>在循环里顺手做几件"脏活",省得回头改:</p>
-      <ul>
-        <li><strong>重命名</strong>:按规范统一 object 名,避免中文/空格。</li>
-        <li><strong>应用变换</strong>:<code>bpy.ops.object.transform_apply</code> 把位移/旋转/缩放烘进网格,下游不会再"歪"。</li>
-        <li><strong>减面</strong>:对超模可用 <code>decimate</code> 修改器压到目标面数。</li>
-      </ul>
-
-      <h2>5. 校验与清单</h2>
-      <p>导出完别急着关。生成一份清单,至少核对:</p>
-      <ul>
-        <li>每个 glb 都能被 <code>GLTFLoader</code> 加载(写个最小化网页批量试)。</li>
-        <li>文件大小在预期区间(异常大往往是忘了压纹理)。</li>
-        <li>命名与数量与源集合一一对应。</li>
-      </ul>
-
-      <h2>6. 接入下游</h2>
-      <p>标准 glb 几乎到处能进:网页用 Three.js(<a href="post-1.html">见前文</a>)、Unity/Unreal 直接导入、Blender 也能再读回。因为规范统一,切换展示端几乎零改造成本。</p>
-
-      <h2>小结</h2>
-      <p>批量导出不是"偷懒",而是把<strong>资产管线标准化</strong>。规范定一次,脚本写一次,之后每次加新衣服都是"丢进集合、跑脚本"。当衣服多到几十上百件,这套流程会省下大量返工。</p>
+folder = Path(mkdtemp(prefix='glb_', dir=bpy.path.abspath('//')))
+previous = list(bpy.context.selected_objects)
+try:
+    for group in bpy.context.scene.collection.children:
+        if not group.name.startswith('garment_'):
+            continue
+        objects = list(group.all_objects)
+        if not objects:
+            continue
+        bpy.ops.object.select_all(action='DESELECT')
+        for obj in objects:
+            obj.select_set(True)
+        if set(bpy.context.selected_objects) != set(objects):
+            raise RuntimeError(group.name + ' 选择范围不匹配')
+        path = folder / (bpy.path.clean_name(group.name) + '.glb')
+        if path.exists():
+            raise FileExistsError(path)
+        result = bpy.ops.export_scene.gltf(
+            filepath=str(path), use_selection=True,
+            export_format='GLB', export_yup=True)
+        if 'FINISHED' not in result:
+            raise RuntimeError(group.name + ' 导出中断')
+        print(path.name, path.stat().st_size)
+finally:
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in previous:
+        obj.select_set(True)</code></pre>
+        <h2>逐件复查输出</h2>
+        <ol>
+          <li><strong>核对数量。</strong>每个非空的目标集合应对应一个文件。若导出中断，查看最后一条输出和首个报错的集合。</li>
+          <li><strong>检查几何。</strong>在空场景里打开样衣，检查衣长、肩宽和原点。特别留意挂在集合外部的配件和修改器引用的对象。</li>
+          <li><strong>核对材质。</strong>用最终展示端观察正面和背面，检查纹理、透明区域及法线。复杂程序化材质可能需要先烘焙。</li>
+        </ol>
+        <p>如果衣服需要骨骼或动画，先单独检查依赖对象和动作范围。静态样衣导出成功，并不能验证绑定是否完整。更多选项可参考 <a href="https://github.com/KhronosGroup/glTF-Blender-IO/blob/main/docs/blender_docs/scene_gltf2.rst">Blender glTF 导出说明</a>。</p>
       </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-1.html">用 Three.js 展示一件三维服装 →</a>
+      </nav>
     </article>
   </main>
   <section class="comments container" id="comments">
@@ -107,16 +109,11 @@ for col in bpy.data.collections:
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
     </div>
   </footer>
   <script src="../js/main.js?v=20261222d"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+  <script src="../js/notes.js?v=20261222e"></script>
 </body>
 </html>

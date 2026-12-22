@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>三维服装模型与环绕视角</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#534b6b" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#fbf3e8" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#fbf3e8" stop-opacity=".32"/><stop offset="1" stop-color="#9289ab" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#cfcbdc"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#534b6b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="317" cy="172" r="143" fill="#fbf3e8" opacity=".62" stroke="none"/>
+    <ellipse cx="317" cy="310" rx="138" ry="17" fill="#534b6b" stroke="none" opacity=".12"/>
+    <ellipse cx="317" cy="178" rx="257" ry="61" transform="rotate(-11 317 178)" stroke-dasharray="6 7" opacity=".8"/>
+    <path d="M268 39L304 54H337L370 39L405 93L372 132L378 165L463 282Q323 344 176 282L260 165L266 132L233 93Z" fill="#9289ab"/>
+    <path d="M268 39Q318 129 370 39L349 24Q321 64 289 24Z" fill="#fbf3e8"/>
+    <path d="M267 130L371 130M260 165Q316 183 378 165M245 194Q319 221 394 194M219 227Q320 260 418 227M196 255Q303 299 440 255M281 64L286 165L232 300M305 77L306 171L291 309M335 77L331 171L350 309M356 58L354 165L405 301" stroke="#fbf3e8" opacity=".72"/>
+    <path d="M316 86V166M266 128L303 83M372 131L337 83M286 165L318 131L354 165"/>
+    <path d="M65 227C75 310 563 203 570 133M543 146L570 130L579 157" stroke-width="4"/>
+    <circle cx="145" cy="252" r="9" fill="#fbf3e8"/><circle cx="506" cy="183" r="9" fill="#fbf3e8"/>
+  </g>
+</svg>

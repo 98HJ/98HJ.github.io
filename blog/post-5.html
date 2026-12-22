@@ -5,62 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>读论文的卡片笔记法 | 花健 · Jian Hua</title>
-  <meta name="description" content="用原子化、可链接的卡片笔记串起研究方向,把"读完就忘"变成可复用的知识网络。" />
+  <title>怎样把一篇论文拆成可复用的卡片 | 花健 · Jian Hua</title>
+  <meta name="description" content="把研究问题、证据和适用条件写在一起，附可下载的文献卡模板。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
       <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
     </nav>
   </header>
-
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.03 · 研究方法 · Research Method</p>
-      <h1 class="post-title">读论文的卡片笔记法</h1>
-
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">研究方法 · <time datetime="2026-03">2026.03</time></p>
+          <h1 class="post-title">怎样把一篇论文拆成可复用的卡片</h1>
+        </div>
+        <img src="../assets/notes/5.svg" width="640" height="360" alt="">
+      </header>
       <div class="prose">
-      <p>文献越读越多,却总记不住、串不起来——这是大多数研究者的常态。本文分享我用的<strong>卡片笔记法(Zettelkasten 思路)</strong>:把每篇论文拆成一张张<strong>原子化、可链接</strong>的卡片,让知识自己长成网络,而不是堆在文件夹里吃灰。</p>
-
-      <h2>1. 为什么记不住</h2>
-      <p>传统"一篇一笔记"的问题:笔记以<strong>文献</strong>为单位,而思考以<strong>问题</strong>为单位。等你真要写综述或立题,得翻回十几篇长笔记找那一句话,成本太高,于是干脆重写——知识没有复用。</p>
-
-      <h2>2. 核心思想:原子化</h2>
-      <p>每张卡片只装<strong>一个想法</strong>:一个方法、一个结论、一个反例。原子化让一张卡能被多处引用,也更容易在写作时像乐高一样拼装。</p>
-
-      <h2>3. 链接,而非分类</h2>
-      <p>别急着建"文件夹树"。卡片之间用<strong>双向链接</strong>互相指向:"这张方法的局限 → 见那张替代方案"。知识因此按<strong>语义</strong>长成网,而不是被硬塞进层级。当你发现三张卡都链到同一个问题,一个新研究方向就浮现了。</p>
-
-      <h2>4. 我的卡片模板</h2>
-      <p>每张文献卡固定四格,5 分钟填完:</p>
-      <ul>
-        <li><strong>问题</strong>:它要解决什么?</li>
-        <li><strong>方法</strong>:核心做法一句话。</li>
-        <li><strong>证据</strong>:关键结果/数据,附图号。</li>
-        <li><strong>疑问</strong>:哪里存疑、我能怎么接着做。</li>
-      </ul>
-      <p>"疑问"格最重要——它把被动阅读变成<strong>主动接口</strong>,后续工作和文献直接挂钩。</p>
-
-      <h2>5. 工具选择</h2>
-      <ul>
-        <li><strong>纯文本 / Markdown</strong>:最稳,永不锁定,秒搜。</li>
-        <li><strong>双向链接工具</strong>(如 Obsidian):可视化网络图,适合发散找关联。</li>
-        <li><strong>代码式</strong>:用 git 管笔记,版本可追溯,顺手还能生成站点。</li>
-      </ul>
-      <p>工具不重要,<strong>原子化 + 链接</strong>的习惯才重要。</p>
-
-      <h2>6. 与写作的正向循环</h2>
-      <p>写论文时,直接按论点把相关卡片拉出来排顺序,每句都有出处。立题时,看哪些"疑问"被多张卡反复指向,那就是值得做的空白。笔记从"存档"变成了<strong>研究本身的工作台</strong>。</p>
-
-      <h2>小结</h2>
-      <p>卡片笔记法不神奇,它只是把"读"和"用"之间的断层填平:每张卡都是一个可复用的知识单元,链接让它生长。坚持一个月,你会明显感觉文献"长"在了自己脑子里,而不是躺在硬盘里。</p>
+        <p>读完论文，过两周再打开笔记，如果只看到“方法新颖、识别效果好”，写综述时还是得从头读。换一个目标会更有用。想象自己要在组会上回答一个问题，卡片上应该留下什么？</p>
+        <h2>一张卡片回答一个问题</h2>
+        <p>例如，读一篇用衣袖识别动作的论文，先问“换一件衣服后，识别结果还能保持吗？”把这个问题写成标题。论文的题名、作者和 DOI 放在来源栏。另一张卡可以单独讨论传感器布点，两张卡共用同一个来源。</p>
+        <h2>把结论和证据放在一起</h2>
+        <p>下面是一张示范卡，演示如何区分原文能支持的判断和自己想追问的内容。</p>
+        <blockquote><strong>问题</strong>　换衣后是否仍能识别动作？<br><strong>方法</strong>　核对训练集和测试集如何划分，确认同一件样衣是否同时出现在两组里。<br><strong>证据</strong>　记下数据划分表的表号、样衣数与测试条件。文中没有说明的部分写“未报告”。<br><strong>疑问</strong>　如果只更换样衣，保留同一位穿戴者和同一套动作，会发生什么？</blockquote>
+        <p>假如论文只测试了同一件衣服的重复穿脱，就把结论写成“考察了重复穿脱”。跨样衣识别仍是待验证的问题。两者分开记，写作时就不会把设想当作结论。</p>
+        <h2>给卡片留一条回去的路</h2>
+        <p>把原文页码和图表编号写在证据旁边。若使用 Markdown，可以将同一问题下的卡片互相链接，并用“更换穿戴者”“更换衣服”“更换采集日期”标记各自改变的条件。纸质卡片也可以用相同的编号规则。</p>
+        <h2>写综述前，先试着合并两张卡</h2>
+        <p>并排看两张卡的测试条件。只有任务、指标和划分方法足够接近时，才考虑直接比较数字。若一篇测试跨人识别，另一篇测试跨衣服识别，综述里可以分别讨论两类变化给模型带来的挑战。</p>
+        <p><a class="download" href="../assets/notes/reading-card.md" download>下载文献阅读卡 · Markdown ↓</a></p>
       </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-6.html">一件衣袖，如何记录屈肘动作？ →</a>
+      </nav>
     </article>
   </main>
   <section class="comments container" id="comments">
@@ -85,16 +75,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
     </div>
   </footer>
   <script src="../js/main.js?v=20261222d"></script>
-  <script>
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+  <script src="../js/notes.js?v=20261222e"></script>
 </body>
 </html>

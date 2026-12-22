@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>柔性传感器与采集波形</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#354f62" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#faf5ea" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#faf5ea" stop-opacity=".32"/><stop offset="1" stop-color="#7695a9" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#bdcdd6"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#354f62" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="351" cy="182" r="144" fill="#faf5ea" opacity=".55" stroke="none"/>
+    <g transform="translate(60 104) rotate(-12 79 79)">
+      <rect x="0" y="10" width="158" height="158" rx="26" fill="#354f62"/>
+      <rect width="158" height="158" rx="26" fill="#7695a9"/>
+      <rect x="12" y="12" width="134" height="134" rx="16" fill="url(#weave)" stroke="#faf5ea" stroke-dasharray="5 6"/>
+      <path d="M137 43H48Q30 43 30 58T48 73H110Q128 73 128 88T110 103H35" stroke="#faf5ea" stroke-width="10"/>
+      <circle cx="35" cy="103" r="10" fill="#faf5ea"/><circle cx="137" cy="43" r="10" fill="#faf5ea"/>
+    </g>
+    <path d="M188 135H231Q249 135 249 118V98Q249 85 266 85H287"/>
+    <circle cx="287" cy="85" r="6" fill="#354f62"/>
+    <path d="M265 179H307L329 142L350 230L373 81L399 277L424 119L446 218L466 179H577" stroke-width="5"/>
+    <path d="M265 220Q304 187 344 220T423 220T502 220T581 220M265 254Q304 221 344 254T423 254T502 254T581 254" opacity=".6" stroke-dasharray="4 5"/>
+    <path d="M304 63V302M516 63V302" stroke-dasharray="2 8"/>
+    <g fill="#faf5ea"><circle cx="373" cy="81" r="8"/><circle cx="399" cy="277" r="8"/><circle cx="577" cy="179" r="7"/></g>
+  </g>
+</svg>

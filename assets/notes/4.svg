@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>数字服装资产与分层导出</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#695540" opacity=".26"/></pattern>
+    <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V7" stroke="#fff6e8" stroke-width="2" opacity=".36"/></pattern>
+    <linearGradient id="wash" x2="1" y2=".7"><stop stop-color="#fff6e8" stop-opacity=".32"/><stop offset="1" stop-color="#ad9275" stop-opacity=".12"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#ddceb9"/>
+  <rect width="640" height="360" fill="url(#wash)"/>
+  <rect x="25" y="24" width="590" height="312" fill="url(#dots)"/>
+  <g fill="none" stroke="#695540" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="318" cy="176" r="151" fill="#fff6e8" opacity=".55" stroke="none"/>
+    <path d="M296 28L496 105V250L296 332L95 250V105Z" stroke-dasharray="4 8"/>
+    <path d="M95 105L296 191L496 105M296 28V332" stroke-dasharray="4 8"/>
+    <g id="piece">
+      <path d="M143 113L295 49L447 113L295 176Z" fill="#ad9275"/>
+      <path d="M143 113L295 176L447 113V123L295 186L143 123Z" fill="#695540"/>
+      <path d="M207 126L265 100L245 92L282 74L328 75Q326 94 378 96L382 116L346 131L322 124L267 151Z" fill="#fff6e8"/>
+      <path d="M226 119L284 144M284 75L268 102M321 124L380 116M313 80Q304 100 377 104" stroke-dasharray="4 4"/>
+    </g>
+    <use href="#piece" y="118"/><use href="#piece" y="59"/>
+    <use href="#piece"/>
+    <path d="M465 168H566M539 141L566 168L539 195" stroke-width="5"/>
+    <g fill="#fff6e8"><circle cx="296" cy="28" r="6"/><circle cx="95" cy="250" r="6"/><circle cx="296" cy="332" r="6"/></g>
+  </g>
+</svg>

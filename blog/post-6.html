@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <title>一件衣袖，如何记录屈肘动作？ | 花健 · Jian Hua</title>
+  <meta name="description" content="从袖型和传感器布点出发，拖动时间轴，看看两路信号为什么会错位。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">可穿戴系统 · <time datetime="2026-12">2026.12</time></p>
+          <h1 class="post-title">一件衣袖，如何记录屈肘动作？</h1>
+        </div>
+        <img src="../assets/notes/6.svg" width="640" height="360" alt="">
+      </header>
+      <div class="prose">
+        <p>试着把手从桌面抬到肩前。贴身针织衫的肘部会被拉开，宽松衬衫的袖口可能先往上滑。两次动作看起来很像，缝在袖子上的传感器却可能记录到完全不同的变化。</p>
+        <h2>先在衣袖上做三个标记</h2>
+        <p>把肘尖附近作为参照，在衣袖外侧沿手臂方向画一条短线，再在内侧和袖口各做一个标记。屈肘时，观察外侧短线是否变长，内侧何时出现褶皱，袖口相对手腕移动了多少。先观察布料怎么动，再决定放什么传感器。</p>
+        <ul>
+  <li><strong>肘部外侧</strong>适合观察沿袖长方向的拉伸。记录感测区域离肘尖的距离，方便重新穿衣后复位。</li>
+  <li><strong>肘部内侧</strong>容易出现折叠。若要测接触压力，先确认传感器接触的是手臂还是另一层布料。</li>
+  <li><strong>前臂或袖口</strong>可用来观察滑移。另用侧面视频标记动作起止，避免只凭衣袖信号给动作打标签。</li>
+        </ul>
+        <h2>一次只改变一个条件</h2>
+        <p>先用同一件样衣，分别记录袖口自然放置和固定位置时的屈肘动作。每次都从同一个手臂姿态开始，依次完成静止、屈肘、保持、伸直。随后重新穿一次衣服，检查原来的布点能否复现。</p>
+        <p>比较袖型时，尽量保持面料和布点相同。如果同时换了面料与松量，得到的是两件衣服之间的差异，不能把差异单独归因于袖型。</p>
+        <h2>两条曲线相差多少时间？</h2>
+        <p>假设录像里的动作起点与采集设备的计时起点不同。下面把同一条示意曲线复制一份，再人为延迟 160 毫秒。试着把第二条曲线向左移，让两个起点重合。</p>
+        <figure class="alignment" id="alignment" hidden>
+          <div class="signal-key"><span>动作参考</span><span>衣袖信号</span></div>
+          <svg viewBox="0 0 580 222" role="img" aria-label="示意图，两路相同形状的曲线可随滑块改变时间差">
+            <path d="M40 30H540M40 100H540M40 170H540M40 25V170M165 25V170M290 25V170M415 25V170M540 25V170" stroke="currentColor" opacity=".15"/>
+            <g fill="currentColor" font-size="19" text-anchor="middle"><text x="40" y="202">0</text><text x="165" y="202">0.5</text><text x="290" y="202">1.0</text><text x="415" y="202">1.5</text><text x="540" y="202">2 秒</text></g>
+            <g class="reference"><path id="reference" d="M80 155H142C195 155 185 46 248 46H316C382 46 358 155 421 155H452" fill="none" stroke-width="6"/></g>
+            <use href="#reference" id="shifted" stroke-dasharray="11 7" transform="translate(40 0)"/>
+          </svg>
+          <label for="offset">衣袖信号提前量 <output for="offset" id="amount">0 毫秒</output></label>
+          <input type="range" id="offset" min="0" max="320" step="10" value="0">
+          <div class="alignment-tools"><output for="offset" id="residual" aria-live="polite"></output><button type="button" id="resetOffset">重置</button></div>
+          <figcaption>教学模拟，纵轴为相对幅度。曲线不代表实测结果。</figcaption>
+                </figure>
+        <p>提前 160 毫秒后，两条模拟曲线完全重合。真实记录中，时钟偏差、衣袖松量和传感器自身的响应都可能造成延迟。可以在记录的开头和结尾各设置一次两台设备都能捕捉的同步事件，先核对时钟，再讨论衣袖的响应。不要把每次屈肘的峰值强行对齐，那样可能抹去真正想研究的时间差。</p>
+        <h2>留下能复查的记录</h2>
+        <p>每行记录一次试次，把样衣编号、面料、袖口状态、测点位置和原始文件名一起保存。动作起止时间统一用毫秒，缺失值留空。异常也要写清楚，例如“保持阶段袖口上移”。</p>
+        <p><a class="download" href="../assets/notes/sleeve-trials.csv" download>下载衣袖传感实验记录表 · CSV ↓</a></p>
+      </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-2.html">从柔性传感器到实时波形 →</a>
+      </nav>
+    </article>
+  </main>
+  <section class="comments container" id="comments">
+    <h2 class="comments-title"><span class="lang-zh">留言</span><span class="lang-en">Comments</span></h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="98HJ/98HJ.github.io"
+      data-repo-id="R_kgDOTViTQA"
+      data-category="Announcements"
+      data-category-id="DIC_kwDOTViTQM4DBDRi"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="bottom"
+      data-theme="preferred_color_scheme"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20261222d"></script>
+  <script src="../js/notes.js?v=20261222e"></script>
+</body>
+</html>

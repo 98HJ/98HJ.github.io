@@ -5,104 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');</script>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <title>用 Three.js 做一个可旋转的 3D 虚拟服装展示 | 花健 · Jian Hua</title>
-  <meta name="description" content="用 Three.js 搭建可旋转、可缩放的 3D 虚拟服装展示的最小可运行示例,并延伸到产品级展示。" />
+  <title>用 Three.js 展示一件三维服装 | 花健 · Jian Hua</title>
+  <meta name="description" content="让旋转中心落在衣服上，调好相机与光线，看清侧缝、肩线和下摆。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23a85a3c'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'>HJ</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261222d" />
+  <link rel="stylesheet" href="../css/style.css?v=20261222e" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
       <a class="nav-brand" href="../index.html"><span class="nav-monogram" aria-hidden="true">HJ</span><span>花健 <span class="brand-en">Jian Hua</span></span></a>
-      <a class="btn btn-ghost" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
+      <div class="nav-tools">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题 / Toggle theme" title="切换深色 / 浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="note-back" href="index.html">← 全部笔记</a>
+      </div>
     </nav>
   </header>
-
-  <main class="container" style="padding-top:96px;padding-bottom:64px;">
-    <article class="post prose" style="margin:0 auto;">
-      <a class="post-back" href="index.html">← <span class="lang-zh">返回全部笔记</span><span class="lang-en">All Notes</span></a>
-      <p class="post-meta">2026.07 · 服装数字化 · Digital Fashion</p>
-      <h1 class="post-title">用 Three.js 做一个可旋转的 3D 虚拟服装展示</h1>
-
+  <main class="container note-page">
+    <article class="post">
+      <header class="post-head">
+        <div>
+          <p class="post-meta">服装数字化 · <time datetime="2026-07">2026.07</time></p>
+          <h1 class="post-title">用 Three.js 展示一件三维服装</h1>
+        </div>
+        <img src="../assets/notes/1.svg" width="640" height="360" alt="">
+      </header>
       <div class="prose">
-      <p>把一件衣服放进网页,让用户用鼠标自由旋转、缩放查看,是数字时尚最直观的展示方式之一。本文用 Three.js 搭一个<strong>最小可运行示例</strong>,不依赖任何打包工具,直接用 ES Module 即可跑起来;最后再聊怎么把它做成产品级的虚拟试穿入口。</p>
-
-      <h2>1. 为什么要在网页里展示 3D 服装</h2>
-      <p>相比一张渲染图,可交互的 3D 模型能传达褶皱走向、版型体积和面料垂感——这些是平面图很难表达的。而对研究者来说,网页还意味着<strong>零安装、跨平台、易分享</strong>:把链接发给合作者,对方点开就能转。它也是连接"建模"和"展示/评测"的自然桥梁。</p>
-
-      <h2>2. 准备模型</h2>
-      <p>先用 Blender 或 CLO 3D 导出 <code>.glb</code>(GLTF 的二进制版,体积小、无需额外贴图文件)。放到项目的 <code>models/</code> 目录前,注意几点:</p>
-      <ul>
-        <li><strong>单位与轴向</strong>:统一用米,且让"上"为 +Y;很多服装软件导出时轴向不一致,会在网页里"躺平"。</li>
-        <li><strong>面数预算</strong>:网页端建议单件衣服控制在 2–5 万面以内;过高会拖慢中低端手机。</li>
-        <li><strong>原点</strong>:把模型原点放在衣服几何中心附近,后续相机"框住"物体会简单很多。</li>
-      </ul>
-
-      <h2>3. 场景、相机、渲染器(最小骨架)</h2>
-      <p>Three.js 的三件套:场景(Scene)、相机(PerspectiveCamera)、渲染器(WebGLRenderer)。把它们挂到一个容器 div 上,并让相机看向原点。</p>
-      <div class="code-block"><code>import * as THREE from 'three';
+        <p>正面效果图很难交代袖窿深度或后背的褶量。把衣服放进可旋转的网页后，读者可以自己转到侧面、拉近看接缝。这里搭一个最小展示页，用同一件衣服检查相机、旋转中心和灯光。</p>
+        <h2>准备模型和容器</h2>
+        <p>在已安装 <code>three</code> 的前端项目中，把模型放到可通过 <code>/models/garment.glb</code> 访问的位置。先用普通、未压缩的 GLB 测试。页面里添加一个正方形容器，下面的 JavaScript 放在同一个模块里，在容器创建后执行。</p>
+        <pre class="code-block"><code>&lt;div id="stage" style="width:100%;aspect-ratio:1"&gt;&lt;/div&gt;</code></pre>
+        <h2>设置场景和侧光</h2>
+        <pre class="code-block"><code>import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const stage = document.getElementById('stage');
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-camera.position.set(0, 1, 3);
-
+const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(480, 480);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-stage.appendChild(renderer.domElement);</code></div>
-
-      <h2>4. 加载模型 + 轨道控制器</h2>
-      <p><code>GLTFLoader</code> 读入模型,<code>OrbitControls</code> 负责"拖拽旋转、滚轮缩放"。加载完成后把模型加入场景,并用一个辅助函数让相机自动框住物体。</p>
-      <div class="code-block"><code>const controls = new OrbitControls(camera, renderer.domElement);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.2));
+const key = new THREE.DirectionalLight(0xffffff, 2);
+key.position.set(2, 4, 3);
+scene.add(key);</code></pre>
+        <p>先固定相机，左右移动主光。若衣服的暗部完全看不清，可以逐渐增加环境光。若褶皱变平，则尝试减少正面补光，保留侧光形成的明暗变化。</p>
+        <h2>让相机围着衣服转</h2>
+        <p>模型原点可能在脚底。用包围盒求出服装中心和外接球半径，再用半径估算取景距离。方形视口的水平和竖直视角相同，换成窄长视口时需要按较小的视角重新计算。</p>
+        <pre class="code-block"><code>new GLTFLoader().load('/models/garment.glb', ({ scene: garment }) =&gt; {
+  scene.add(garment);
+  const box = new THREE.Box3().setFromObject(garment);
+  const { center, radius } = box.getBoundingSphere(new THREE.Sphere());
+  if (!radius) return;
+  const distance = 1.1 * radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
+  controls.target.copy(center);
+  camera.position.copy(center);
+  camera.position.z += distance;
+  camera.near = radius / 100;
+  camera.far = distance * 10;
+  camera.updateProjectionMatrix();
+  controls.update();
+}, undefined, console.error);
 
-new GLTFLoader().load('models/garment.glb', (g) => {
-  scene.add(g.scene);
-  fitCameraToObject(g.scene, camera, controls);
-});
-
-function animate() {
-  requestAnimationFrame(animate);
+new ResizeObserver(() =&gt; {
+  renderer.setSize(stage.clientWidth, stage.clientWidth);
+}).observe(stage);
+renderer.setAnimationLoop(() =&gt; {
   controls.update();
   renderer.render(scene, camera);
-}
-animate();</code></div>
-      <p>其中 <code>fitCameraToObject</code> 用包围盒(BoundingBox)算出一个合适距离,避免"衣服太大撑出屏幕"或"太小看不见"。网上有成熟写法,直接复用即可。</p>
-
-      <h2>5. 打光与环境</h2>
-      <p>服装材质对光很敏感。用 <code>HemisphereLight</code> 做环境光,加一盏 <code>DirectionalLight</code> 勾出褶皱阴影;若用 <code>MeshStandardMaterial</code>,建议再叠加基于图像的照明(IBL,如 <code>RoomEnvironment</code>),布料质感会真实很多。</p>
-      <div class="code-block"><code>scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.1));
-const key = new THREE.DirectionalLight(0xffffff, 1.6);
-key.position.set(2, 4, 3);
-scene.add(key);
-
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;</code></div>
-
-      <h2>6. 让展示更"产品级"</h2>
-      <p>到这里已经能转能看了。再往前走几步,就能做成可用的展示位:</p>
-      <ul>
-        <li><strong>自动旋转</strong>:<code>controls.autoRotate = true</code>,无人操作时缓慢自转,有人交互时停下。</li>
-        <li><strong>换色</strong>:遍历材质改 <code>.color</code>,或预设几套配色让用户点选。</li>
-        <li><strong>布料/版型切换</strong>:预载多个 glb,切换时淡入淡出,做成"虚拟试穿"雏形。</li>
-        <li><strong>移动端手势</strong>:OrbitControls 默认支持单指旋转、双指缩放,基本开箱即用。</li>
-      </ul>
-
-      <h2>7. 体积与性能</h2>
-      <p>模型大了加载慢。几个立竿见影的优化:</p>
-      <ul>
-        <li>导出时开启 <strong>Draco 几何压缩</strong> 与 <strong>KTX2 纹理压缩</strong>,体积常能降 70%+。</li>
-        <li>用 <code>GLTFLoader</code> 的 <code>setDRACOLoader</code> / <code>setKTX2Loader</code> 配套解码。</li>
-        <li>多件衣服共用同一材质时,用<strong>实例化</strong>减少 draw call。</li>
-      </ul>
-
-      <h2>小结</h2>
-      <p>至此,一个可旋转、可缩放、带真实打光的 3D 服装展示就完成了。它的输入是一个 <code>.glb</code> 文件,而"如何把一堆衣服批量、标准化地导出来喂给这里"正是下一篇要讲的内容——见 <a href="post-4.html">《用 Blender 批量导出服装数字资产》</a>。</p>
+});</code></pre>
+        <h2>交付前做一次旋转检查</h2>
+        <ul>
+          <li>转到侧面，看衣服是否一直在视野中央。若中心偏移，检查是否一并导出了远处的辅助物体。</li>
+          <li>从下向上看袖口和下摆，核对法线方向和材质是否符合预期。</li>
+          <li>在手机上观察首次加载时间，分别检查几何体和贴图大小。若压缩了网格或纹理，记得配置对应解码器。</li>
+        </ul>
+        <p>相关接口见 Three.js 的 <a href="https://threejs.org/docs/pages/GLTFLoader.html">GLTFLoader 文档</a>和 <a href="https://threejs.org/docs/pages/OrbitControls.html">OrbitControls 文档</a>。</p>
       </div>
+      <nav class="post-related" aria-label="延伸阅读">
+        <span>延伸阅读</span>
+        <a href="post-4.html">用 Blender 批量导出服装模型 →</a>
+      </nav>
     </article>
   </main>
   <section class="comments container" id="comments">
@@ -127,17 +116,11 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;</code>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-copy"><p>© <span class="year2"></span> 花健 Jian Hua. 保留所有权利。</p></div>
+      <div class="footer-copy"><p>© <span id="year"></span> 花健 Jian Hua</p></div>
+      <a href="../index.html#notes">返回主页笔记区 ↑</a>
     </div>
   </footer>
   <script src="../js/main.js?v=20261222d"></script>
-  <script>
-    // Fallback (unconditional): reveal all .reveal elements on load so the page is never blank.
-    window.addEventListener('load', function () {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
-    });
-  </script>
-  <script>document.querySelector('.year2').textContent = new Date().getFullYear();</script>
-  <!-- 访客统计:CountAPI(全局 UV / PV,无需后端) -->
+  <script src="../js/notes.js?v=20261222e"></script>
 </body>
 </html>
