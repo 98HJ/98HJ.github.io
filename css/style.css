@@ -429,13 +429,26 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 .card-tags .chip { font-size: .7rem; padding: 3px 11px; margin: 0; }
 
 /* ---------- 论文列表 ---------- */
+.pub-group { scroll-margin-top: 86px; }
+.pub-group + .pub-group { margin-top: 40px; }
+.pub-note { color: var(--muted); font-size: .85rem; margin: -8px 0 16px; }
+.pub-rank {
+  display: inline-block; white-space: nowrap; margin-left: .45em;
+  padding: 1px 7px; border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent-dark);
+  font-size: .75rem; font-weight: 500;
+}
 .pub-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .pub:not([hidden]) {
   display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
   column-gap: 18px; align-items: baseline; padding: 16px 0;
   border-bottom: 1px solid var(--line); scroll-margin-top: 86px;
 }
-.pub:target { background: var(--accent-soft); }
+.pub:target {
+  background: var(--accent-soft); border-radius: 8px;
+  box-shadow: 8px 0 var(--accent-soft), -8px 0 var(--accent-soft);
+}
+.pub:target .pub-rank { background: var(--card); }
 .pub time { color: var(--accent); font: 600 1.14rem/1.4 var(--serif); }
 .pub-body { overflow-wrap: anywhere; }
 .pub-body h3 { font: 500 1rem/1.45 var(--sans); margin: 0; text-wrap: pretty; }
@@ -445,7 +458,7 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 .pub-source em { color: var(--ink); }
 .pub-topic { display: inline-block; margin-inline-start: .6em; font-size: .8rem; }
 .pub-topic::before { content: "·"; padding-right: .6em; }
-.pub-doi { font-size: .84rem; font-weight: 500; white-space: nowrap; }
+.pub-link { font-size: .84rem; font-weight: 500; white-space: nowrap; }
 .pub-tools:not([hidden]), .pub-navigation:not([hidden]) {
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem;
 }
@@ -462,7 +475,7 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 @media (max-width: 720px) {
   .pub:not([hidden]) { grid-template-columns: 1fr auto; gap: 6px; }
   .pub-body { grid-column: 1 / -1; }
-  .pub-doi { grid-area: 1 / 2; }
+  .pub-link { grid-area: 1 / 2; }
   .pub time { font-size: 1rem; }
   .pub-topic { display: none; }
   .pub-tools input { flex-basis: 100%; font-size: 1rem; }

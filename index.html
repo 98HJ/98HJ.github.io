@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261222f" />
+  <link rel="stylesheet" href="css/style.css?v=20261223a" />
 </head>
 <body>
 
@@ -108,7 +108,7 @@
           <p class="hero-tagline"><span class="lang-zh">我研究多模态传感与人体活动识别，探索可穿戴设备如何理解人的动作与意图，并通过反馈支持自然的人机交互。</span><span class="lang-en">I study multimodal sensing and human activity recognition to understand how wearables can interpret movement and intent, and respond through natural interaction.</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#research"><span class="lang-zh">研究方向</span><span class="lang-en">Research</span></a>
-            <a class="btn btn-ghost" href="#publications"><span class="lang-zh">期刊论文</span><span class="lang-en">Publications</span></a>
+            <a class="btn btn-ghost" href="#publications"><span class="lang-zh">学术论文</span><span class="lang-en">Publications</span></a>
           </div>
 
         </div>
@@ -132,7 +132,7 @@
       <h2 class="section-title reveal"><span class="lang-zh">关于我</span><span class="lang-en">About</span></h2>
       <div class="prose reveal">
         <p><span class="lang-zh">我是花健，苏州大学服装设计与工程博士研究生，师从薛哲彬教授。我的研究以智能可穿戴系统为核心，关注人在日常活动中如何通过身体动作与设备交互。</span><span class="lang-en">I am Jian Hua, a Ph.D. student in Fashion Design and Engineering at Soochow University, advised by Prof. Zhebin Xue. I study how people use body movements to interact with wearable systems in everyday life.</span></p>
-        <p><span class="lang-zh">我把服装看作身体与设备之间的交互界面。衣物随身体运动而拉伸、滑移，这些变化能告诉我们穿戴者在做什么？当设备给出提示时，穿戴者又会如何调整动作？</span><span class="lang-en">I see clothing as an interface between the body and a device. I explore how changes in the shape of a garment can reveal movement, how people respond to cues from a wearable, and how feedback can fit naturally into everyday activities.</span></p>
+        <p><span class="lang-zh">我把服装看作身体与设备之间的交互界面。在<a href="#elbow-sleeve">智能护肘研究</a>中，我们将织物拉伸传感器嵌入弹性护肘，研究传感器的布置与佩戴舒适性。我还关注衣物相对皮肤的滑移如何影响测量，以及设备如何根据穿戴者的动作调整反馈。</span><span class="lang-en">I see clothing as an interface between the body and a device. In our <a href="#elbow-sleeve">elbow sleeve study</a>, we integrated a textile stretch sensor into an elastic sleeve and examined placement and wearing comfort. I am interested in how movement between fabric and skin affects sensing, and how wearables can adapt feedback to the wearer’s actions.</span></p>
       </div>
     </section>
 
@@ -146,7 +146,7 @@
             <div class="study-text">
               <span class="card-num">01</span>
               <h3><span class="lang-zh">人机交互</span><span class="lang-en">Human–Computer Interaction</span></h3>
-              <p><span class="lang-zh">我研究如何结合动作发生的情境，区分有意发出的手势指令和无意间的动作，并探索反馈时机与方式如何影响交互体验。</span><span class="lang-en">Similar movements can convey different intentions. I explore how context helps distinguish deliberate gestures from everyday movements, and how the timing and form of feedback affect the interaction.</span></p>
+              <p><span class="lang-zh">我关注如何结合动作发生的情境，区分有意发出的手势指令和无意间的动作，并探索反馈时机与方式如何影响交互体验。</span><span class="lang-en">Similar movements can convey different intentions. I explore how context helps distinguish deliberate gestures from everyday movements, and how the timing and form of feedback affect the interaction.</span></p>
             </div>
           </article>
           <article class="card reveal" id="card-2">
@@ -162,7 +162,7 @@
             <div class="study-text">
               <span class="card-num">03</span>
               <h3><span class="lang-zh">人体监测与识别</span><span class="lang-en">Human Monitoring &amp; Activity Recognition</span></h3>
-              <p><span class="lang-zh">从静坐到起身，再到行走，动作之间的边界往往并不清晰。我关注连续监测中的姿态识别与活动转换，以及个体差异和佩戴位置变化对识别结果的影响。</span><span class="lang-en">The boundaries between sitting, standing up, and walking can be subtle. I study posture and activity transitions in continuous recordings, including how recognition varies across people and sensor placements.</span></p>
+              <p><span class="lang-zh">从一次屈肘到一段连续活动，我关注如何用<a href="#sensor">织物传感器</a>记录关节运动，识别姿态和动作转换，并评估个体差异与佩戴位置变化对识别结果的影响。</span><span class="lang-en">I explore how <a href="#sensor">textile sensors</a> can capture joint motion, from a single elbow bend to a sequence of activities. I study how posture and activity recognition vary across wearers and sensor placements.</span></p>
             </div>
           </article>
         </div>
@@ -178,56 +178,84 @@
 
     <!-- ===== 论文 ===== -->
     <section class="section container" id="publications">
-      <div class="notes-heading">
-        <h2 class="section-title reveal"><span class="lang-zh">期刊论文</span><span class="lang-en">Journal Articles</span></h2>
-        <a class="all-notes" href="https://orcid.org/0009-0001-9173-520X">ORCID ↗</a>
+      <div class="pub-group">
+        <div class="notes-heading">
+          <h2 class="section-title reveal"><span class="lang-zh">期刊论文</span><span class="lang-en">Journal Articles</span></h2>
+          <a class="all-notes" href="https://orcid.org/0009-0001-9173-520X">ORCID ↗</a>
+        </div>
+        <p class="pub-note"><span class="lang-zh">按卷期年份排列。分区统一采用 2025 年 JIF 数据，点击分区可查看学科排名。</span><span class="lang-en">Sorted by issue year. Quartiles use 2025 JIF data. Select a quartile to see the category ranking.</span></p>
+        <div class="pub-tools" hidden>
+          <label for="pubSearch"><span class="lang-zh">检索论文</span><span class="lang-en">Find articles</span></label>
+          <input type="search" id="pubSearch" autocomplete="off" aria-controls="pubList">
+        </div>
+        <ol class="pub-list" id="pubList">
+          <li class="pub" id="needs">
+            <time datetime="2027">2027</time>
+            <div class="pub-body">
+              <h3 lang="en"><a href="https://doi.org/10.1016/j.eswa.2026.134757">Uncovering heterogeneous user requirements for inclusive design: An LLM-driven multi-source data fusion framework with entropy-weighted IPA-Kano prioritization</a></h3>
+              <p class="pub-authors">Hongru Chang, <strong>Jian Hua</strong>, Yue Hu, Xuanyu Tao</p>
+              <p class="pub-source"><em>Expert Systems with Applications</em> · 334, 134757 <a class="pub-rank" href="https://elib.csmu.edu.tw/AccessWeb/JCR-ON/FindJCR2025.php?category=COMPUTER+SCIENCE%2C+ARTIFICIAL+INTELLIGENCE" title="2025 JIF · Computer Science, Artificial Intelligence · 28/210" aria-label="JCR Q1 · 2025 JIF · Computer Science, Artificial Intelligence · 28/210">JCR Q1</a> <span class="pub-topic"><span class="lang-zh">包容性设计</span><span class="lang-en">Inclusive design</span></span></p>
+            </div>
+            <a class="pub-link" href="https://doi.org/10.1016/j.eswa.2026.134757" aria-label="DOI · 10.1016/j.eswa.2026.134757">DOI ↗</a>
+          </li>
+          <li class="pub" id="costume">
+            <time datetime="2026">2026</time>
+            <div class="pub-body">
+              <h3 lang="en"><a href="https://doi.org/10.35530/IT.077.03.202570">Optimising ancient costume image generation using the stable diffusion model: a focus on dynastic characteristics</a></h3>
+              <p class="pub-authors"><strong>Jian Hua</strong>, Zhi Li, Ruihong Chen, Yu Chen</p>
+              <p class="pub-source"><em>Industria Textila</em> · 77 (3) <a class="pub-rank" href="https://elib.csmu.edu.tw/AccessWeb/JCR-ON/FindJCR2025.php?category=MATERIALS+SCIENCE%2C+TEXTILES" title="2025 JIF · Materials Science, Textiles · 23/31" aria-label="JCR Q3 · 2025 JIF · Materials Science, Textiles · 23/31">JCR Q3</a> <span class="pub-topic"><span class="lang-zh">古代服饰图像生成</span><span class="lang-en">Historical costume generation</span></span></p>
+            </div>
+            <a class="pub-link" href="https://doi.org/10.35530/IT.077.03.202570" aria-label="DOI · 10.35530/IT.077.03.202570">DOI ↗</a>
+          </li>
+          <li class="pub" id="sensor">
+            <time datetime="2025">2025</time>
+            <div class="pub-body">
+              <h3 lang="en"><a href="https://doi.org/10.1021/acsaelm.5c01931">Printing of a Seamlessly Integrated PDMS-Fabric Sensor for Human Motion Monitoring</a></h3>
+              <p class="pub-authors">Ying Luo, <strong>Jian Hua</strong>, Zhiruo Zhang, Yanmei Li, Hao Wang, Xuan Tang, Yu Chen</p>
+              <p class="pub-source"><em>ACS Applied Electronic Materials</em> · 7 (22), 10431–10437 <a class="pub-rank" href="https://elib.csmu.edu.tw/AccessWeb/JCR-ON/FindJCR2025.php?category=MATERIALS+SCIENCE%2C+MULTIDISCIPLINARY" title="2025 JIF · Materials Science, Multidisciplinary · 184/472" aria-label="JCR Q2 · 2025 JIF · Materials Science, Multidisciplinary · 184/472">JCR Q2</a> <span class="pub-topic"><span class="lang-zh">织物传感</span><span class="lang-en">Textile sensing</span></span></p>
+            </div>
+            <a class="pub-link" href="https://doi.org/10.1021/acsaelm.5c01931" aria-label="DOI · 10.1021/acsaelm.5c01931">DOI ↗</a>
+          </li>
+          <li class="pub" id="pattern">
+            <time datetime="2025">2025</time>
+            <div class="pub-body">
+              <h3 lang="en"><a href="https://doi.org/10.35530/IT.076.03.2024126">A fast multi-scale textile pattern generation method combining layered loss and convolutional attention</a></h3>
+              <p class="pub-authors">Guodong Xu, Yu Chen, <strong>Jian Hua</strong></p>
+              <p class="pub-source"><em>Industria Textila</em> · 76 (3), 397–406 <a class="pub-rank" href="https://elib.csmu.edu.tw/AccessWeb/JCR-ON/FindJCR2025.php?category=MATERIALS+SCIENCE%2C+TEXTILES" title="2025 JIF · Materials Science, Textiles · 23/31" aria-label="JCR Q3 · 2025 JIF · Materials Science, Textiles · 23/31">JCR Q3</a> <span class="pub-topic"><span class="lang-zh">纺织纹样生成</span><span class="lang-en">Textile pattern generation</span></span></p>
+            </div>
+            <a class="pub-link" href="https://doi.org/10.35530/IT.076.03.2024126" aria-label="DOI · 10.35530/IT.076.03.2024126">DOI ↗</a>
+          </li>
+        </ol>
+        <div class="pub-navigation" hidden>
+          <button type="button" data-step="-1" aria-controls="pubList"><span class="lang-zh">上一页</span><span class="lang-en">Previous</span></button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-step="1" aria-controls="pubList"><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+        </div>
       </div>
-      <div class="pub-tools" hidden>
-        <label for="pubSearch"><span class="lang-zh">检索论文</span><span class="lang-en">Find articles</span></label>
-        <input type="search" id="pubSearch" autocomplete="off" aria-controls="pubList">
-      </div>
-      <ol class="pub-list" id="pubList">
-        <li class="pub" id="needs">
-          <time datetime="2027">2027</time>
-          <div class="pub-body">
-            <h3 lang="en"><a href="https://doi.org/10.1016/j.eswa.2026.134757">Uncovering heterogeneous user requirements for inclusive design: An LLM-driven multi-source data fusion framework with entropy-weighted IPA-Kano prioritization</a></h3>
-            <p class="pub-authors">Hongru Chang, <strong>Jian Hua</strong>, Yue Hu, Xuanyu Tao</p>
-            <p class="pub-source"><em>Expert Systems with Applications</em> · 334, 134757 <span class="pub-topic"><span class="lang-zh">包容性设计</span><span class="lang-en">Inclusive design</span></span></p>
-          </div>
-          <a class="pub-doi" href="https://doi.org/10.1016/j.eswa.2026.134757" aria-label="DOI · 10.1016/j.eswa.2026.134757">DOI ↗</a>
-        </li>
-        <li class="pub" id="costume">
-          <time datetime="2026">2026</time>
-          <div class="pub-body">
-            <h3 lang="en"><a href="https://doi.org/10.35530/IT.077.03.202570">Optimising ancient costume image generation using the stable diffusion model: a focus on dynastic characteristics</a></h3>
-            <p class="pub-authors"><strong>Jian Hua</strong>, Zhi Li, Ruihong Chen, Yu Chen</p>
-            <p class="pub-source"><em>Industria Textila</em> · 77 (3) <span class="pub-topic"><span class="lang-zh">古代服饰图像生成</span><span class="lang-en">Historical costume generation</span></span></p>
-          </div>
-          <a class="pub-doi" href="https://doi.org/10.35530/IT.077.03.202570" aria-label="DOI · 10.35530/IT.077.03.202570">DOI ↗</a>
-        </li>
-        <li class="pub" id="sensor">
-          <time datetime="2025">2025</time>
-          <div class="pub-body">
-            <h3 lang="en"><a href="https://doi.org/10.1021/acsaelm.5c01931">Printing of a Seamlessly Integrated PDMS-Fabric Sensor for Human Motion Monitoring</a></h3>
-            <p class="pub-authors">Ying Luo, <strong>Jian Hua</strong>, Zhiruo Zhang, Yanmei Li, Hao Wang, Xuan Tang, Yu Chen</p>
-            <p class="pub-source"><em>ACS Applied Electronic Materials</em> · 7 (22), 10431–10437 <span class="pub-topic"><span class="lang-zh">织物传感</span><span class="lang-en">Textile sensing</span></span></p>
-          </div>
-          <a class="pub-doi" href="https://doi.org/10.1021/acsaelm.5c01931" aria-label="DOI · 10.1021/acsaelm.5c01931">DOI ↗</a>
-        </li>
-        <li class="pub" id="pattern">
-          <time datetime="2025">2025</time>
-          <div class="pub-body">
-            <h3 lang="en"><a href="https://doi.org/10.35530/IT.076.03.2024126">A fast multi-scale textile pattern generation method combining layered loss and convolutional attention</a></h3>
-            <p class="pub-authors">Guodong Xu, Yu Chen, <strong>Jian Hua</strong></p>
-            <p class="pub-source"><em>Industria Textila</em> · 76 (3), 397–406 <span class="pub-topic"><span class="lang-zh">纺织纹样生成</span><span class="lang-en">Textile pattern generation</span></span></p>
-          </div>
-          <a class="pub-doi" href="https://doi.org/10.35530/IT.076.03.2024126" aria-label="DOI · 10.35530/IT.076.03.2024126">DOI ↗</a>
-        </li>
-      </ol>
-      <div class="pub-navigation" hidden>
-        <button type="button" data-step="-1" aria-controls="pubList"><span class="lang-zh">上一页</span><span class="lang-en">Previous</span></button>
-        <span role="status" aria-atomic="true"></span>
-        <button type="button" data-step="1" aria-controls="pubList"><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+      <div class="pub-group">
+        <div class="notes-heading">
+          <h2 class="section-title reveal"><span class="lang-zh">会议论文</span><span class="lang-en">Conference Papers</span></h2>
+        </div>
+        <div class="pub-tools" hidden>
+          <label for="conferenceSearch"><span class="lang-zh">检索论文</span><span class="lang-en">Find articles</span></label>
+          <input type="search" id="conferenceSearch" autocomplete="off" aria-controls="conferenceList">
+        </div>
+        <ol class="pub-list" id="conferenceList">
+          <li class="pub" id="elbow-sleeve">
+            <time datetime="2026">2026</time>
+            <div class="pub-body">
+              <h3 lang="en">Textile Stretch Sensor Integrated Elbow Sleeve: Design and Comfort Analysis</h3>
+              <p class="pub-authors"><strong>J. Hua</strong>, H.-R. Chang, Y. Luo, Z.-B. Xue, Y. Chen</p>
+              <p class="pub-source"><em>Textile Bioengineering and Informatics Symposium Proceedings</em> · TBIS 2026, 469–477 <span class="pub-rank">EI Compendex</span></p>
+            </div>
+            <a class="pub-link" href="blog/post-6.html"><span class="lang-zh">相关笔记</span><span class="lang-en">Notes</span> ↗</a>
+          </li>
+        </ol>
+        <div class="pub-navigation" hidden>
+          <button type="button" data-step="-1" aria-controls="conferenceList"><span class="lang-zh">上一页</span><span class="lang-en">Previous</span></button>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" data-step="1" aria-controls="conferenceList"><span class="lang-zh">下一页</span><span class="lang-en">Next</span></button>
+        </div>
       </div>
     </section>
 
@@ -290,6 +318,10 @@
             <span class="tl-date">2026.06</span>
             <span class="tl-text"><span class="lang-zh">获苏州大学服装设计与工程方向博士研究生拟录取资格。</span><span class="lang-en">Received a provisional offer for the Ph.D. program in Fashion Design and Engineering at Soochow University.</span></span>
           </li>
+          <li class="reveal">
+            <time class="tl-date" datetime="2026-05">2026.05</time>
+            <span class="tl-text"><span class="lang-zh">关于<a href="#elbow-sleeve">织物拉伸传感护肘设计与舒适性分析</a>的论文获 TBIS 2026 接收。</span><span class="lang-en">TBIS 2026 accepted our paper on <a href="#elbow-sleeve">the design and comfort of a sensor-integrated elbow sleeve</a>.</span></span>
+          </li>
         </ul>
       </div>
     </section>
@@ -348,7 +380,7 @@
 
   <!-- 主脚本置于点赞按钮之后:确保 DOM 解析完成后再执行,点赞点击监听才能正确绑定 -->
   <script src="js/main.js?v=20261222d"></script>
-  <script src="js/publications.js?v=20261222f"></script>
+  <script src="js/publications.js?v=20261223a"></script>
   <script src="js/studies.js?v=20261222d"></script>
 </body>
 </html>

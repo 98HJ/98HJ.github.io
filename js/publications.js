@@ -1,6 +1,5 @@
 // Keep the full bibliography in the HTML for search engines and no-script readers.
-(() => {
-  const section = document.getElementById('publications');
+document.querySelectorAll('#publications .pub-group').forEach(section => {
   const items = Array.from(section.querySelectorAll('.pub'));
   const pageSize = 4;
   if (items.length <= pageSize) return;
@@ -10,14 +9,14 @@
   const [prev, next] = nav.querySelectorAll('button');
   const status = nav.querySelector('[role="status"]');
   const index = items.map(item => (
-    item.textContent + ' ' + item.querySelector('.pub-doi').href
+    item.textContent + ' ' + (item.querySelector('a[href^="https://doi.org/"]')?.href || '')
   ).toLowerCase());
   let page = 0;
   section.querySelector('.pub-tools').hidden = nav.hidden = false;
 
   function render() {
     const en = document.documentElement.lang === 'en';
-    search.placeholder = en ? 'Title, author, journal, year or DOI' : '题名、作者、期刊、年份或 DOI';
+    search.placeholder = en ? 'Title, author, venue or year' : '题名、作者、年份、期刊或会议';
     const terms = search.value.toLowerCase().trim().split(/\s+/);
     let count = 0;
     const start = page * pageSize;
@@ -53,10 +52,11 @@
     page += Number(button.dataset.step);
     render();
     section.scrollIntoView({ block: 'start' });
-    items.find(item => !item.hidden).querySelector('h3 a').focus({ preventScroll: true });
+    const first = items.find(item => !item.hidden);
+    first.querySelector('h3 a, .pub-link')?.focus({ preventScroll: true });
   });
   window.addEventListener('hashchange', showTarget);
   new MutationObserver(render).observe(document.documentElement, { attributeFilter: ['lang'] });
   render();
   showTarget();
-})();
+});

@@ -2,10 +2,6 @@
 
 为**博士 / 研究者**打造的编辑时尚风个人网站。纯静态 HTML/CSS/JS,**无需构建步骤**,原生支持**中英双语切换**与**深色 / 浅色主题切换**,可托管到 GitHub Pages。
 
-<<<<<<< HEAD
-
-=======
->>>>>>> cae6c8c85fe93b49616ecc89b15866695f68650d
 ## 目录结构
 
 ```
@@ -32,7 +28,9 @@ personal-website/
 `index.html` 的 `<section id="research">` 内,每个 `.card` 是一张卡片,可复制增减(建议 3–4 个)。
 
 ### 3. 论文列表(#publications)
-在 `index.html` 的 `#pubList` 中按卷期年份倒序添加 `<li class="pub">`。复制一条已有记录，使用唯一的 id，并同步更新年份、标题、作者、期刊、主题以及题名与 DOI 两个链接。超过四篇后，`js/publications.js` 自动开启检索和分页。修改 `pageSize` 可调整每页篇数。
+期刊论文放在 `index.html` 的 `#pubList`，会议论文放在 `#conferenceList`。在相应列表中按卷期或会议年份倒序添加一条 `<li class="pub">`，保留唯一 id。两组各自超过四篇时，`js/publications.js` 自动开启检索和分页。
+
+期刊分区统一采用 2025 年 JIF。更新时同步修改说明、每篇的分区和对应学科排名链接，勿混用不同年度的数据。会议论文的 EI 收录情况与期刊分区分开维护。
 
 ### 4. 头像
 头像以 base64 data URI 形式存放在 `assets/avatar.js`(由脚本从 `assets/photo.jpg` 生成,`index.html` 末尾引入后注入 `id="siteAvatar"` 的 `<img>`)。纯静态托管无需单独上传图片二进制。
