@@ -43,7 +43,6 @@ personal-website/
 ### 6. 写新笔记
 复制 `blog/post-1.html` 改标题与内容;别忘了在主页「笔记」区块和 `blog/index.html` 各加一张卡片。
 
-联系方式中的中英文简历位于 `assets/Jian-Hua-CV-zh.pdf` 和 `assets/Jian-Hua-CV-en.pdf`。
 
 ## 本地预览
 
