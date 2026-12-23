@@ -455,6 +455,10 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 .pub-body h3 a:hover, .pub-authors strong { color: var(--accent-dark); }
 .pub-body p { line-height: 1.55; margin: 3px 0 0; font-size: .87rem; color: var(--muted); }
 .pub-source em { color: var(--ink); }
+.pub-detail { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pub-body .pub-source { margin-top: 5px; line-height: 1.75; }
+.pub time { font-variant-numeric: tabular-nums; }
+.pub-link { padding-block: 6px; margin-block: -6px; }
 .pub-link { font-size: .84rem; font-weight: 500; white-space: nowrap; }
 .pub-tools:not([hidden]), .pub-navigation:not([hidden]) {
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem;
@@ -477,7 +481,9 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
   .pub-tools input { flex-basis: 100%; font-size: 1rem; }
 }
 #research .cards { grid-template-columns: 1fr; }
-#about .prose { max-width: 100%; line-height: 1.95; }
+#about .prose { max-width: 100%; line-height: 1.9; text-wrap: pretty; }
+#about .prose p { max-width: 72ch; }
+html[lang="en"] #research .study-text p, html[lang="en"] #about .prose p { line-height: 1.7; }
 #about .prose p:first-child { font-family: var(--serif-cjk); font-size: 1.16rem; }
 #research .card {
   display: grid; grid-template-columns: 36% 1fr; align-items: center;
