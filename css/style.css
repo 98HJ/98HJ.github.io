@@ -431,7 +431,14 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 /* ---------- 论文列表 ---------- */
 .pub-group { scroll-margin-top: 86px; }
 .pub-group + .pub-group { margin-top: 40px; }
-.pub-note { color: var(--muted); font-size: .85rem; margin: -8px 0 16px; }
+.paper-links, .cv-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.project { border-left: 2px solid var(--accent); padding-left: 16px; }
+.project summary { cursor: pointer; color: var(--accent-dark); font-weight: 500; }
+.project[open] summary { margin-bottom: 12px; }
+.project p, .project a { font-size: .94rem; }
+@media (min-width: 721px) {
+  .paper-links { flex-direction: column; align-items: end; gap: 6px; }
+}
 .pub-rank {
   display: inline-block; white-space: nowrap; margin-left: .45em;
   padding: 1px 7px; border-radius: 5px;
@@ -475,7 +482,7 @@ code { background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; fon
 @media (max-width: 720px) {
   .pub:not([hidden]) { grid-template-columns: 1fr auto; gap: 6px; }
   .pub-body { grid-column: 1 / -1; }
-  .pub-link { grid-area: 1 / 2; }
+  .pub > .pub-link, .paper-links { grid-area: 1 / 2; }
   .pub time { font-size: 1rem; }
   .pub-topic { display: none; }
   .pub-tools input { flex-basis: 100%; font-size: 1rem; }

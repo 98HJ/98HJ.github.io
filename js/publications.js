@@ -8,9 +8,15 @@ document.querySelectorAll('#publications .pub-group').forEach(section => {
   const nav = section.querySelector('.pub-navigation');
   const [prev, next] = nav.querySelectorAll('button');
   const status = nav.querySelector('[role="status"]');
-  const index = items.map(item => (
-    item.textContent + ' ' + (item.querySelector('a[href^="https://doi.org/"]')?.href || '')
-  ).toLowerCase());
+  function searchIndex(lang) {
+    return items.map(item => {
+      const copy = item.cloneNode(true);
+      copy.querySelectorAll(lang === 'zh' ? '.lang-en' : '.lang-zh').forEach(node => node.remove());
+      const doi = copy.querySelector('a[href^="https://doi.org/"]')?.href || '';
+      return (copy.textContent + ' ' + doi).toLowerCase();
+    });
+  }
+  const index = { zh: searchIndex('zh'), en: searchIndex('en') };
   let page = 0;
   section.querySelector('.pub-tools').hidden = nav.hidden = false;
 
@@ -21,7 +27,7 @@ document.querySelectorAll('#publications .pub-group').forEach(section => {
     let count = 0;
     const start = page * pageSize;
     items.forEach((item, i) => {
-      const match = terms.every(term => index[i].includes(term));
+      const match = terms.every(term => index[en ? 'en' : 'zh'][i].includes(term));
       item.hidden = !match || count < start || count >= start + pageSize;
       if (match) count++;
     });
@@ -56,7 +62,10 @@ document.querySelectorAll('#publications .pub-group').forEach(section => {
     first.querySelector('h3 a, .pub-link')?.focus({ preventScroll: true });
   });
   window.addEventListener('hashchange', showTarget);
-  new MutationObserver(render).observe(document.documentElement, { attributeFilter: ['lang'] });
+  new MutationObserver(() => {
+    page = 0;
+    render();
+  }).observe(document.documentElement, { attributeFilter: ['lang'] });
   render();
   showTarget();
 });

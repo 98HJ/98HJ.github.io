@@ -30,7 +30,7 @@ personal-website/
 ### 3. 论文列表(#publications)
 期刊论文放在 `index.html` 的 `#pubList`，会议论文放在 `#conferenceList`。在相应列表中按卷期或会议年份倒序添加一条 `<li class="pub">`，保留唯一 id。两组各自超过四篇时，`js/publications.js` 自动开启检索和分页。
 
-期刊分区统一采用 2025 年 JIF。更新时同步修改说明、每篇的分区和对应学科排名链接，勿混用不同年度的数据。会议论文的 EI 收录情况与期刊分区分开维护。
+中文标签使用 2025 年中科院期刊分区表大类分区，英文标签使用 2025 年 JIF 对应的 JCR 分区。逐刊核对两个体系，分别填写 `.pub-rank` 内的 `.lang-zh` 和 `.lang-en`。
 
 ### 4. 头像
 头像以 base64 data URI 形式存放在 `assets/avatar.js`(由脚本从 `assets/photo.jpg` 生成,`index.html` 末尾引入后注入 `id="siteAvatar"` 的 `<img>`)。纯静态托管无需单独上传图片二进制。
@@ -43,7 +43,7 @@ personal-website/
 ### 6. 写新笔记
 复制 `blog/post-1.html` 改标题与内容;别忘了在主页「笔记」区块和 `blog/index.html` 各加一张卡片。
 
-> 站点当前未含「简历 / CV」独立板块(如需,可在 `index.html` 末尾联系板块前加一个 `<section id="cv">`,并把 `cv.pdf` 放进 `assets/`)。
+联系方式中的中英文简历位于 `assets/Jian-Hua-CV-zh.pdf` 和 `assets/Jian-Hua-CV-en.pdf`。
 
 ## 本地预览
 
